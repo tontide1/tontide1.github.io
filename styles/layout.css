@@ -267,13 +267,6 @@ a:hover {
   gap: 8px;
 }
 
-.hud-credit {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-secondary);
-  margin-left: 4px;
-}
-
 /* Sections */
 .section {
   padding: 72px 0;
