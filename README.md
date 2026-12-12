@@ -1,26 +1,39 @@
 # tontide1.github.io
 
-Personal portfolio built with zero-build Vanilla ES Modules, `three@0.169.0` WebGL2 shaders adapted from [`yusen-dev/living-ascii`](https://github.com/yusen-dev/living-ascii), and a **Nord Night** Pure TUI design system inspired by [`tontide1/nord-night-theme`](https://github.com/tontide1/nord-night-theme).
+Personal portfolio built with zero-build Vanilla ES Modules, a **living-ascii** WebGL2 hero (`three@0.169.0` via CDN importmap), and a **Nord Night** Pure TUI design system. Served as static files by GitHub Pages; no bundler, no build step, no install.
 
 ## Features
 
-- **Live WebGL `living-ascii` Hero**: Renders `assets/grass.png` as swaying 7-segment strands turned into 5x7 oriented stroke glyphs in real time, with:
+- **Live WebGL2 `living-ascii` hero**: renders `assets/grass.png` as swaying 7-segment strands converted into `5x7` oriented stroke glyphs in real time, with:
   - `[MODE: ASCII | FLOW]` toggle (`M` key)
-  - `[PALETTE: NORD | SUN]` smooth shader grade transition (`P` key)
-  - `[STATE: RUN | PAUSE]` toggle (`Space` key), plus automatic pause when scrolled offscreen or tab is hidden
-  - Smooth cursor breeze interaction on desktop
-- **Pure TUI & Kinetic Terminal UI**: Box-drawing `.tui-box` cards, responsive ASCII section banners, scroll-triggered ASCII scramble/decode reveals, and animated ASCII architecture diagrams on featured project cards.
-- **Single-File CV Configuration**: All personal details, links, experience, education, publications, awards, skills, and projects live in [`src/profile-data.js`](./src/profile-data.js).
+  - `[PALETTE: NORD | SUN]` shader grade transition (`P` key)
+  - `[STATE: RUN | PAUSE]` toggle (`Space` key), plus automatic pause when the hero scrolls out of view or the tab is hidden
+  - Smooth cursor breeze on desktop; reduced buffer resolution and strand density below `900px` viewport width
+- **Pure TUI chrome and kinetic motion**: `.tui-box` box-drawing cards, responsive ASCII section banners, scroll-in scramble/decode reveals, 2-frame ASCII diagrams on hovered project cards, scroll-spy navbar, and 1-click `[ COPY_EMAIL ]`.
+- **ASCII portrait** in `01 // ABOUT`: procedural Nord Night bust with a `[STYLE: FROST | MATRIX]` toggle, or your own photo converted through a luminance ramp.
+- **Single-file CV configuration**: all personal details, links, experience, education, publications, awards, skills, open-source repos, and projects live in [`src/profile-data.js`](./src/profile-data.js).
+
+## Tech Stack
+
+- Vanilla ES Modules, no framework, no bundler
+- `three@0.169.0` WebGL2 (`ASCII` stroke shader, `FLOW` graded shader) loaded from a CDN importmap
+- Hand-written CSS (`styles/tokens.css`, `layout.css`, `tui.css`)
+- GitHub Pages hosting (`main` branch, `.nojekyll`)
 
 ## Customizing Your CV
 
-1. Open `src/profile-data.js` and update `fullName`, `email`, `phone`, `linkedin`, `cvUrl`, `education`, `experience`, `publications`, and `awards`.
-2. To render your own photo as an ASCII portrait in `01 // ABOUT`, place your image in `assets/avatar.jpg` and set `avatarUrl: './assets/avatar.jpg'` in `src/profile-data.js`.
+1. Open `src/profile-data.js` and update `fullName`, `email`, `phone`, `linkedin`, `cvUrl`, `education`, `experience`, `publications`, `awards`, `openSource`, and `projects`.
+2. To render your own photo as the ASCII portrait in `01 // ABOUT`, place the image at `assets/avatar.jpg` and set `avatarUrl: './assets/avatar.jpg'`.
+3. To receive contact-form messages, set `formspreeEndpoint`; leaving it empty falls back to a prefilled `mailto:` draft.
 
 ## Local Preview
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8123 --bind 127.0.0.1
 ```
 
-Then open `http://localhost:8000`.
+Then open `http://127.0.0.1:8123`.
+
+## License
+
+Own code: MIT. Third-party MIT notices, including the `living-ascii` shader source and `assets/grass.png`, are collected in [`LICENSE`](./LICENSE) — the only place attribution is declared.
