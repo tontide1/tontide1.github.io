@@ -1,5 +1,4 @@
 // ASCII layer: 5x7 oriented stroke glyphs + Nord Night Moonlit Meadow color grade.
-// Adapted from yusen-dev/living-ascii (MIT License).
 import * as THREE from 'three';
 import { G, RAMP, CELL_W, CELL_H } from './font5x7.js';
 

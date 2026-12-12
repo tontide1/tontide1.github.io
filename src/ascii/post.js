@@ -1,5 +1,4 @@
 // Post-processing pipeline: 4x/2x MSAA scene target -> ASCII strokes or graded Flow.
-// Adapted from yusen-dev/living-ascii (MIT License).
 import * as THREE from 'three';
 import { QUAD_VS } from './field.js';
 import { AsciiStrokes } from './ascii.js';

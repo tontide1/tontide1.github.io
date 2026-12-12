@@ -1,5 +1,4 @@
 // Structure-tensor & luminance map derivation from source image.
-// Adapted from yusen-dev/living-ascii (MIT License).
 import * as THREE from 'three';
 
 const MAP_WIDTH = 640;

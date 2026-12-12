@@ -1,6 +1,5 @@
 // Instanced 7-segment strand field with periodic wind, sunlight glints,
 // and localized cursor breeze deflection.
-// Adapted from yusen-dev/living-ascii (MIT License).
 import * as THREE from 'three';
 
 const TAU = Math.PI * 2;
