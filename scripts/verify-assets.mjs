@@ -32,7 +32,7 @@ for (const rel of SITE_FILES) {
   }
 }
 
-for (const required of ['.nojekyll', 'assets/fonts/jetbrains-mono.woff2']) {
+for (const required of ['.nojekyll', 'assets/fonts/jetbrains-mono.woff2', 'assets/portrait.webp']) {
   if (!fs.existsSync(path.join(ROOT, required))) errors.push(`missing required file: ${required}`);
 }
 

@@ -106,7 +106,17 @@
               <span class="tui-corner">─┐</span>
             </div>
             <div class="tui-box-body portrait-box-body">
-              <pre id="about-portrait-pre" class="portrait-pre"></pre>
+              <div class="portrait-stage">
+                <canvas
+                  id="about-portrait-canvas"
+                  class="portrait-canvas"
+                  width="909"
+                  height="1006"
+                  role="img"
+                  aria-label="ASCII portrait of space-coder astronaut with AI module, laptop, coffee mug, and sleeping cat"
+                ></canvas>
+                <pre id="about-portrait-pre" class="portrait-pre" hidden></pre>
+              </div>
               <div class="portrait-actions">
                 <button id="portrait-style-btn" class="tui-btn tui-btn-sm" type="button">[STYLE: FROST++]</button>
               </div>
