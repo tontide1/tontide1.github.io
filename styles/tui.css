@@ -1,0 +1,231 @@
+/* Pure TUI Box-Drawing Components, ASCII Banners, Buttons, and Tags */
+
+.tui-box {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tui-box:hover,
+.tui-box:focus-within {
+  background: var(--bg-surface);
+  box-shadow: 0 0 0 1px rgba(136, 192, 208, 0.2), 0 12px 32px rgba(15, 15, 20, 0.55);
+}
+
+.tui-box-top,
+.tui-box-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1;
+  color: var(--border-muted);
+  user-select: none;
+  transition: color 0.25s ease;
+}
+
+.tui-box:hover .tui-box-top,
+.tui-box:hover .tui-box-bottom,
+.tui-box:focus-within .tui-box-top,
+.tui-box:focus-within .tui-box-bottom {
+  color: var(--accent-frost);
+}
+
+.tui-corner {
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.tui-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+  transition: background-color 0.25s ease;
+}
+
+.tui-box:hover .tui-rule,
+.tui-box:focus-within .tui-rule {
+  background: var(--accent-frost);
+}
+
+.tui-box-label {
+  flex-shrink: 0;
+  color: var(--accent-frost);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.tui-box-meta {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.tui-box-body {
+  border-left: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  padding: 20px 22px;
+  flex: 1;
+  transition: border-color 0.25s ease;
+}
+
+.tui-box:hover .tui-box-body,
+.tui-box:focus-within .tui-box-body {
+  border-left-color: var(--accent-frost);
+  border-right-color: var(--accent-frost);
+}
+
+/* Section Headers with ASCII Banner */
+.section-header {
+  margin-bottom: 32px;
+}
+
+.section-prompt {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent-green);
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+}
+
+.section-prompt .prompt-path {
+  color: var(--accent-blue);
+}
+
+.section-prompt .prompt-cmd {
+  color: var(--text-secondary);
+}
+
+.ascii-banner {
+  font-family: var(--font-mono);
+  font-size: clamp(0.44rem, 1.35vw, 0.72rem);
+  line-height: 1.12;
+  color: var(--accent-frost);
+  margin: 0 0 10px 0;
+  overflow: hidden;
+  white-space: pre;
+  user-select: none;
+  opacity: 0.92;
+}
+
+.section-title {
+  font-family: var(--font-mono);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  font-weight: 700;
+  color: var(--text-bright);
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-title::before {
+  content: '::';
+  color: var(--accent-cyan);
+  font-weight: 500;
+}
+
+/* TUI Buttons */
+.tui-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-frost);
+  background: rgba(22, 22, 30, 0.88);
+  border: 1px solid var(--border-subtle);
+  padding: 9px 14px;
+  cursor: pointer;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.tui-btn:hover,
+.tui-btn:focus-visible {
+  background: var(--accent-frost);
+  color: var(--bg-void);
+  border-color: var(--accent-frost);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.tui-btn-primary {
+  background: var(--accent-frost);
+  color: var(--bg-void);
+  border-color: var(--accent-frost);
+}
+
+.tui-btn-primary:hover,
+.tui-btn-primary:focus-visible {
+  background: var(--text-bright);
+  border-color: var(--text-bright);
+  color: var(--bg-void);
+}
+
+.tui-btn-sm {
+  font-size: 0.75rem;
+  padding: 6px 10px;
+}
+
+/* TUI Tags */
+.tui-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tui-tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  background: var(--bg-void);
+  border: 1px solid var(--border-subtle);
+  padding: 4px 10px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.tui-tag:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+/* Animated ASCII Wave Divider */
+.ascii-divider {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-frost);
+  opacity: 0.38;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  user-select: none;
+  padding: 10px 0;
+  letter-spacing: 0.18em;
+}
+
+.tui-cursor {
+  display: inline-block;
+  color: var(--accent-frost);
+  animation: tui-blink 1s steps(2, start) infinite;
+}
+
+@keyframes tui-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tui-cursor {
+    animation: none;
+  }
+  .tui-box,
+  .tui-btn {
+    transition: none;
+  }
+}

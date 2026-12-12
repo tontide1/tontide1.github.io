@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal portfolio of tontide1 — AI &amp; Backend Engineer, Agentic Systems, Hybrid RAG, and Terminal UI tooling, featuring live WebGL living-ascii.">
+  <meta name="author" content="tontide1">
+  <title>tontide1 — AI &amp; Backend Engineer | living-ascii</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f0f14'/%3E%3Ctext x='6' y='23' font-family='monospace' font-size='20' font-weight='bold' fill='%2388c0d0'%3E%3E_%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/tui.css">
+  <link rel="stylesheet" href="./styles/layout.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Fixed Top TUI Navbar -->
+  <nav class="tui-navbar" aria-label="Primary Navigation">
+    <div class="container">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-accent">tontide1</span>@io:~$ <span class="tui-cursor">█</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        [ ≡ MENU ]
+      </button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#about">01.about</a></li>
+        <li><a href="#education">02.edu</a></li>
+        <li><a href="#experience">03.exp</a></li>
+        <li><a href="#publications">04.pubs</a></li>
+        <li><a href="#projects">05.projects</a></li>
+        <li><a href="#opensource">06.oss</a></li>
+        <li><a href="#awards">07.awards</a></li>
+        <li><a href="#skills">08.skills</a></li>
+        <li><a href="#contact">09.contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Live WebGL living-ascii Backdrop -->
+  <header id="hero" class="hero">
+    <canvas id="hero-ascii-canvas" aria-hidden="true"></canvas>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span>●</span>
+        <span id="hero-badge-text">ONLINE // HO CHI MINH CITY, VN</span>
+      </div>
+      <h1 class="hero-title">
+        Hello, I'm <span id="hero-name" class="hero-handle">tontide1</span>
+      </h1>
+      <p class="hero-typed-line">
+        <span class="hero-typed-prefix">&gt; I build </span><span id="typed-role"></span><span class="tui-cursor">█</span>
+      </p>
+      <p id="hero-summary" class="hero-summary"></p>
+      <div class="hero-actions">
+        <a href="#contact" class="tui-btn tui-btn-primary">[ GET_IN_TOUCH -&gt; ]</a>
+        <a href="#projects" class="tui-btn">[ EXPLORE_PROJECTS ]</a>
+        <a id="hero-github-btn" href="https://github.com/tontide1" target="_blank" rel="noopener noreferrer" class="tui-btn">[ GITHUB // @tontide1 ]</a>
+      </div>
+    </div>
+
+    <!-- Interactive living-ascii HUD -->
+    <div class="hero-hud">
+      <div class="container">
+        <div class="hero-hud-inner">
+          <div id="hud-telemetry" class="hud-telemetry">initializing living-ascii WebGL2…</div>
+          <div class="hud-controls">
+            <button id="hud-mode-btn" class="tui-btn tui-btn-sm" type="button">[MODE: ASCII]</button>
+            <button id="hud-palette-btn" class="tui-btn tui-btn-sm" type="button">[PALETTE: NORD]</button>
+            <button id="hud-state-btn" class="tui-btn tui-btn-sm" type="button">[STATE: RUN]</button>
+            <a class="hud-credit" href="https://github.com/yusen-dev/living-ascii" target="_blank" rel="noopener noreferrer">living-ascii (MIT)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 // ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-prompt">tontide1@io:<span class="prompt-path">~/portfolio</span>$ <span class="prompt-cmd">cat 01_about.md</span></div>
+          <pre class="ascii-banner" aria-hidden="true">   _   ___  ___  _   _ _____
+  /_\ | _ )/ _ \| | | |_   _|
+ / _ \| _ \ (_) | |_| | | |
+/_/ \_\___/\___/ \___/  |_|</pre>
+          <h2 class="section-title" data-scramble="01 // ABOUT">01 // ABOUT</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="tui-box">
+            <div class="tui-box-top" aria-hidden="true">
+              <span class="tui-corner">┌─</span>
+              <span class="tui-box-label">[ PORTRAIT.ASC ]</span>
+              <span class="tui-rule"></span>
+              <span class="tui-corner">─┐</span>
+            </div>
+            <div class="tui-box-body" style="display: flex; flex-direction: column; gap: 10px;">
+              <pre id="about-portrait-pre" class="portrait-pre"></pre>
+              <div style="display: flex; justify-content: flex-end;">
+                <button id="portrait-style-btn" class="tui-btn tui-btn-sm" type="button">[STYLE: FROST]</button>
+              </div>
+            </div>
+            <div class="tui-box-bottom" aria-hidden="true">
+              <span class="tui-corner">└─</span>
+              <span class="tui-rule"></span>
+              <span class="tui-corner">─┘</span>
+            </div>
+          </article>
+
+          <article class="tui-box">
+            <div class="tui-box-top" aria-hidden="true">
+              <span class="tui-corner">┌─</span>
+              <span class="tui-box-label">[ BIO // SYSTEM_PROFILE ]</span>
+              <span class="tui-rule"></span>
+              <span class="tui-corner">─┐</span>
+            </div>
+            <div class="tui-box-body">
+              <div id="about-bio"></div>
+              <div id="about-meta-grid" class="about-meta-grid"></div>
+            </div>
+            <div class="tui-box-bottom" aria-hidden="true">
+              <span class="tui-corner">└─</span>
+              <span class="tui-rule"></span>
+              <span class="tui-corner">─┘</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="ascii-divider" aria-hidden="true">· : + = * # * = + : · : + = * # * = + : · : + = * # * = + : ·</div>
+
+    <!-- 02 // EDUCATION -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-prompt">tontide1@io:<span class="prompt-path">~/portfolio</span>$ <span class="prompt-cmd">cat 02_education.md</span></div>
+          <pre class="ascii-banner" aria-hidden="true"> ___ ___  _   _  ___   _ _____ ___ ___  _  _
+| __|   \| | | |/ __| /_\_   _|_ _/ _ \| \| |
+| _|| |) | |_| | (__ / _ \| |  | | (_) | .` |
+|___|___/ \___/ \___/_/ \_\_| |___\___/|_|\_|</pre>
+          <h2 class="section-title" data-scramble="02 // EDUCATION">02 // EDUCATION</h2>
+        </div>
+        <div id="education-list" class="card-stack"></div>
+      </div>
+    </section>
+
+    <div class="ascii-divider" aria-hidden="true">· : + = * # * = + : · : + = * # * = + : · : + = * # * = + : ·</div>
+
+    <!-- 03 // EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-prompt">tontide1@io:<span class="prompt-path">~/portfolio</span>$ <span class="prompt-cmd">cat 03_experience.md</span></div>
+          <pre class="ascii-banner" aria-hidden="true"> _____  _____ ___ ___ ___ ___ _  _  ___ ___
+| __\ \/ / _ \ __| _ \_ _| __| \| |/ __| __|
+| _| &gt;  &lt;|  _/ _||   /| || _|| .` | (__| _|
+|___/_/\_\_| |___|_|_\___|___|_|\_|\___|___|</pre>
+          <h2 class="section-title" data-scramble="03 // EXPERIENCE">03 // EXPERIENCE</h2>
+        </div>
+        <div id="experience-list" class="card-stack"></div>
+      </div>
+    </section>
+
+    <div class="ascii-divider" aria-hidden="true">· : + = * # * = + : · : + = * # * = + : · : + = * # * = + : ·</div>
+
+    <!-- 04 // PUBLICATIONS -->
+    <section id="publications" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-prompt">tontide1@io:<span class="prompt-path">~/portfolio</span>$ <span class="prompt-cmd">cat 04_publications.md</span></div>
+          <pre class="ascii-banner" aria-hidden="true"> ___ _   _ ___ _    ___ ___   _ _____ ___ ___  _  _ ___
+| _ \ | | | _ ) |  |_ _/ __| /_\_   _|_ _/ _ \| \| / __|
+|  _/ |_| | _ \ |__ | | (__ / _ \| |  | | (_) | .` \__ \
+|_|  \___/|___/____|___\___/_/ \_\_| |___\___/|_|\_|___/</pre>
+          <h2 class="section-title" data-scramble="04 // PUBLICATIONS">04 // PUBLICATIONS</h2>
+        </div>
+        <div id="publications-list" class="card-stack"></div>
+      </div>
+    </section>
+
+    <div class="ascii-divider" aria-hidden="true">· : + = * # * = + : · : + = * # * = + : · : + = * # * = + : ·</div>
+
+    <!-- 05 // PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-prompt">tontide1@io:<span class="prompt-path">~/portfolio</span>$ <span class="prompt-cmd">ls -la ./05_projects/</span></div>
+          <pre class="ascii-banner" aria-hidden="true"> ___ ___  ___    _ ___ ___ _____ ___
+| _ \ _ \/ _ \ _ | | __/ __|_   _/ __|
+|  _/   / (_) | || | _| (__  | | \__ \
+|_| |_|_\\___/ \__/|___\___| |_| |___/</pre>
+          <h2 class="section-title" data-scramble="05 // FEATURED PROJECTS">05 // FEATURED PROJECTS</h2>
+        </div>
+        <div id="projects-grid" class="project-grid"></div>
+      </div>
+    </section>
+
+    <div class="ascii-divider" aria-hidden="true">· : + = * # * = + : · : + = * # * = + : · : + = * # * = + : ·</div>
+
+    <!-- 06 // OPEN SOURCE -->
+    <section id="opensource" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-prompt">tontide1@io:<span class="prompt-path">~/portfolio</span>$ <span class="prompt-cmd">gh repo list tontide1 --public</span></div>
+          <pre class="ascii-banner" aria-hidden="true">  ___  ___ ___ _  _   ___  ___  _   _ ___  ___ ___
+ / _ \| _ \ __| \| | / __|/ _ \| | | | _ \/ __| __|
+| (_) |  _/ _|| .` | \__ \ (_) | |_| |   / (__| _|
+ \___/|_| |___|_|\_| |___/\___/ \___/|_|_\\___|___|</pre>
+          <h2 class="section-title" data-scramble="06 // OPEN SOURCE">06 // OPEN SOURCE</h2>
+        </div>
+        <div id="opensource-grid" class="oss-grid"></div>
+      </div>
+    </section>
+
+    <div class="ascii-divider" aria-hidden="true">· : + = * # * = + : · : + = * # * = + : · : + = * # * = + : ·</div>
+
+    <!-- 07 // AWARDS -->
+    <section id="awards" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-prompt">tontide1@io:<span class="prompt-path">~/portfolio</span>$ <span class="prompt-cmd">cat 07_awards.md</span></div>
+          <pre class="ascii-banner" aria-hidden="true">   _ __      ___   ___ ___  ___
+  /_\ \    / /_\ | _ \   \/ __|
+ / _ \ \/\/ / _ \|   / |) \__ \
+/_/ \_\_/\_/_/ \_\_|_\_|_/|___/</pre>
+          <h2 class="section-title" data-scramble="07 // HONORS & AWARDS">07 // HONORS &amp; AWARDS</h2>
+        </div>
+        <div id="awards-list" class="card-stack"></div>
+      </div>
+    </section>
+
+    <div class="ascii-divider" aria-hidden="true">· : + = * # * = + : · : + = * # * = + : · : + = * # * = + : ·</div>
+
+    <!-- 08 // SKILLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-prompt">tontide1@io:<span class="prompt-path">~/portfolio</span>$ <span class="prompt-cmd">cat 08_skills.json</span></div>
+          <pre class="ascii-banner" aria-hidden="true"> ___ _  _____ _    _    ___
+/ __| |/ /_ _| |  | |  / __|
+\__ \ ' &lt; | || |__| |__\__ \
+|___/_|\_\___|____|____|___/</pre>
+          <h2 class="section-title" data-scramble="08 // SKILLS">08 // SKILLS</h2>
+        </div>
+        <div id="skills-grid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <div class="ascii-divider" aria-hidden="true">· : + = * # * = + : · : + = * # * = + : · : + = * # * = + : ·</div>
+
+    <!-- 09 // CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-prompt">tontide1@io:<span class="prompt-path">~/portfolio</span>$ <span class="prompt-cmd">./send_message.sh</span></div>
+          <pre class="ascii-banner" aria-hidden="true">  ___ ___  _  _ _____ _   ___ _____
+ / __/ _ \| \| |_   _/_\ / __|_   _|
+| (_| (_) | .` | | |/ _ \ (__  | |
+ \___\___/|_|\_| |_/_/ \_\___| |_|</pre>
+          <h2 class="section-title" data-scramble="09 // CONTACT">09 // CONTACT</h2>
+        </div>
+
+        <div class="contact-grid">
+          <article class="tui-box">
+            <div class="tui-box-top" aria-hidden="true">
+              <span class="tui-corner">┌─</span>
+              <span class="tui-box-label">[ DIRECT_CHANNELS ]</span>
+              <span class="tui-rule"></span>
+              <span class="tui-corner">─┐</span>
+            </div>
+            <div class="tui-box-body" style="display: flex; flex-direction: column; gap: 14px;">
+              <p class="card-prose">
+                Available for AI/Backend engineering roles, research collaborations, and open-source tooling.
+              </p>
+              <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-frost);">
+                &gt; <span id="contact-email-display">contact@tontide1.dev</span>
+              </div>
+              <div class="hero-actions">
+                <button id="copy-email-btn" class="tui-btn tui-btn-sm" type="button">[ COPY_EMAIL ]</button>
+                <a id="contact-github-link" class="tui-btn tui-btn-sm" href="https://github.com/tontide1" target="_blank" rel="noopener noreferrer">[ GITHUB ]</a>
+                <a id="contact-linkedin-link" class="tui-btn tui-btn-sm" href="https://linkedin.com" target="_blank" rel="noopener noreferrer">[ LINKEDIN ]</a>
+                <a id="contact-cv-link" class="tui-btn tui-btn-sm" href="#" target="_blank" rel="noopener noreferrer">[ CV_PDF ]</a>
+              </div>
+            </div>
+            <div class="tui-box-bottom" aria-hidden="true">
+              <span class="tui-corner">└─</span>
+              <span class="tui-rule"></span>
+              <span class="tui-corner">─┘</span>
+            </div>
+          </article>
+
+          <article class="tui-box">
+            <div class="tui-box-top" aria-hidden="true">
+              <span class="tui-corner">┌─</span>
+              <span class="tui-box-label">[ DISPATCH_MESSAGE ]</span>
+              <span class="tui-rule"></span>
+              <span class="tui-corner">─┐</span>
+            </div>
+            <div class="tui-box-body">
+              <form id="contact-form" class="tui-form">
+                <div class="tui-field">
+                  <label for="contact-name">NAME</label>
+                  <input id="contact-name" name="name" type="text" placeholder="Your Name" required>
+                </div>
+                <div class="tui-field">
+                  <label for="contact-email">EMAIL</label>
+                  <input id="contact-email" name="email" type="email" placeholder="you@domain.com" required>
+                </div>
+                <div class="tui-field">
+                  <label for="contact-message">MESSAGE</label>
+                  <textarea id="contact-message" name="message" placeholder="Write your message..." required></textarea>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                  <button type="submit" class="tui-btn tui-btn-primary">[ TRANSMIT_MESSAGE -&gt; ]</button>
+                  <span id="contact-form-status" class="form-status" role="status"></span>
+                </div>
+              </form>
+            </div>
+            <div class="tui-box-bottom" aria-hidden="true">
+              <span class="tui-corner">└─</span>
+              <span class="tui-rule"></span>
+              <span class="tui-corner">─┘</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tui-footer">
+    <div class="container footer-inner">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span class="footer-mode">NORMAL</span>
+        <span>main</span>
+        <span>|</span>
+        <span>utf-8</span>
+        <span>|</span>
+        <span>nord-night</span>
+        <span>|</span>
+        <span>living-ascii WebGL2</span>
+      </div>
+      <div>
+        <span>© 2026 tontide1</span>
+        <span style="margin: 0 8px;">|</span>
+        <a href="#hero">[ ^ TOP ]</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
