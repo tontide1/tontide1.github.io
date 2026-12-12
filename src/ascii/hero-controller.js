@@ -1,9 +1,6 @@
 // Hero living-ascii controller: manages WebGL2 lifecycle, adaptive resolution,
 // Nord/Sun palette interpolation, pointer breeze, visibility/scroll pausing, and fallback.
-import * as THREE from 'three';
-import { loadImage, deriveMaps } from './maps.js';
-import { buildField } from './field.js';
-import { makePost } from './post.js';
+import { loadImage, prepareMaps } from './maps.js';
 
 const even = (v) => Math.max(2, Math.round(v / 2) * 2);
 
@@ -66,18 +63,18 @@ export async function initHeroAscii(themeController) {
   let palette = 'nord'; // 'nord' | 'sun'
   let paletteMix = 1.0;
   let targetPalette = 1.0;
-  let theme = themeController?.getTheme?.() || 'nord-night';
-  let targetTheme = theme === 'frost-storm' ? 1.0 : 0.0;
-  let themeMix = targetTheme;
+  let theme, targetTheme, themeMix;
   let userPaused = prefersReducedMotion;
   let inViewport = true;
-  let tabHidden = document.hidden;
+  let tabHidden;
 
   let renderer = null;
   let sourceImage = null;
   let field = null;
   let post = null;
-  let maps = null;
+  let buildField, makePost;
+  let pipelineVersion = 0;
+  let density = 0;
   let W = 0;
   let H = 0;
   let baseWind = 0;
@@ -129,27 +126,18 @@ export async function initHeroAscii(themeController) {
     };
   }
 
-  function buildPipeline() {
-    if (!renderer || !sourceImage) return;
-    const { w, h, density, samples } = computeTargetSize();
-    W = w;
-    H = h;
+  async function preparePipeline(image) {
+    const size = computeTargetSize();
+    const cropped = cropTo(image, size.w / size.h, [0.5, 0.55]);
+    return { image, size, cropped, maps: await prepareMaps(cropped) };
+  }
 
-    if (field) {
-      field.dispose();
-      field = null;
-    }
-    if (post) {
-      post.dispose();
-      post = null;
-    }
-    if (maps && maps.tex) {
-      maps.tex.dispose();
-      maps = null;
-    }
-
-    const cropped = cropTo(sourceImage, W / H, [0.5, 0.55]);
-    maps = deriveMaps(cropped);
+  function buildPipeline({ size, cropped, maps }) {
+    field?.dispose();
+    post?.dispose();
+    W = size.w;
+    H = size.h;
+    density = size.density;
     baseWind = maps.dominant;
     currentWind = baseWind;
 
@@ -166,7 +154,7 @@ export async function initHeroAscii(themeController) {
       amp: 1.0,
       density,
     });
-    post = makePost(renderer, W, H, field, { samples, palette: paletteMix, theme: themeMix });
+    post = makePost(renderer, W, H, field, { samples: size.samples, palette: paletteMix, theme: themeMix });
     updateTelemetry(true);
   }
 
@@ -255,14 +243,26 @@ export async function initHeroAscii(themeController) {
   updateButtons();
 
   try {
+    // Prepare the photo while the independent WebGL module graph downloads.
+    const [THREE, fieldModule, postModule, prepared] = await Promise.all([
+      import('three'),
+      import('./field.js'),
+      import('./post.js'),
+      loadImage('./assets/grass.png').then(preparePipeline),
+    ]);
+    buildField = fieldModule.buildField;
+    makePost = postModule.makePost;
+    sourceImage = prepared.image;
     renderer = new THREE.WebGLRenderer({
       canvas,
       antialias: false,
       preserveDrawingBuffer: false,
       powerPreference: 'high-performance',
     });
-    sourceImage = await loadImage('./assets/grass.png');
-    buildPipeline();
+    theme = themeController?.getTheme?.() || 'nord-night';
+    themeMix = targetTheme = theme === 'frost-storm' ? 1.0 : 0.0;
+    tabHidden = document.hidden;
+    buildPipeline(prepared);
     renderOneFrame(frozenPhase);
     if (shouldAnimate()) startLoop();
   } catch (err) {
@@ -333,13 +333,21 @@ export async function initHeroAscii(themeController) {
 
   // Debounced resize
   let resizeTimer = null;
-  window.addEventListener('resize', () => {
+  function resize() {
+    const version = ++pipelineVersion;
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      buildPipeline();
+    const size = computeTargetSize();
+    if (size.w === W && size.h === H && size.density === density) return;
+    resizeTimer = setTimeout(async () => {
+      const prepared = await preparePipeline(sourceImage);
+      // Keep rendering the previous field until the latest resize is ready.
+      if (version !== pipelineVersion) return;
+      buildPipeline(prepared);
       renderOneFrame(frozenPhase);
     }, 220);
-  });
+  }
+  window.addEventListener('resize', resize);
+  resize(); // The viewport may have changed during initial preparation.
 
   const api = {
     getState: () => ({

@@ -1,6 +1,4 @@
 // Structure-tensor & luminance map derivation from source image.
-import * as THREE from 'three';
-
 const MAP_WIDTH = 640;
 
 export function loadImage(url) {
@@ -21,37 +19,53 @@ function blur(src, w, h, sigma) {
     sum += k[i + r];
   }
   for (let i = 0; i < k.length; i++) k[i] /= sum;
-  const tmp = new Float32Array(w * h);
-  const out = new Float32Array(w * h);
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      let s = 0;
-      for (let i = -r; i <= r; i++) {
-        s += src[y * w + Math.min(w - 1, Math.max(0, x + i))] * k[i + r];
+  // Pad once per row, then transpose so both passes read contiguous samples.
+  const row = new Float32Array(Math.max(w, h) + 2 * r);
+  function pass(input, width, height) {
+    const out = new Float32Array(width * height);
+    for (let y = 0; y < height; y++) {
+      const start = y * width;
+      row.fill(input[start], 0, r);
+      row.set(input.subarray(start, start + width), r);
+      row.fill(input[start + width - 1], r + width);
+      for (let x = 0; x < width; x++) {
+        let s = 0;
+        for (let i = 0; i < k.length; i++) s += row[x + i] * k[i];
+        out[x * height + y] = s;
       }
-      tmp[y * w + x] = s;
     }
+    return out;
   }
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      let s = 0;
-      for (let i = -r; i <= r; i++) {
-        s += tmp[Math.min(h - 1, Math.max(0, y + i)) * w + x] * k[i + r];
-      }
-      out[y * w + x] = s;
-    }
-  }
-  return out;
+  return pass(pass(src, w, h), h, w);
 }
 
 function normalise(a) {
-  const sorted = Float32Array.from(a).sort();
-  const lo = sorted[Math.floor(a.length * 0.01)];
-  const hi = sorted[Math.floor(a.length * 0.99)];
-  return a.map((v) => Math.min(1, Math.max(0, (v - lo) / Math.max(hi - lo, 1e-6))));
+  // Find each percentile's luminance bucket, sorting only the values in it.
+  const counts = new Uint32Array(256);
+  for (let i = 0; i < a.length; i++) counts[Math.floor(a[i] * 255)]++;
+
+  function percentile(p) {
+    let rank = Math.floor(a.length * p);
+    let bin = 0;
+    while (rank >= counts[bin]) {
+      rank -= counts[bin];
+      bin++;
+    }
+    const values = new Float32Array(counts[bin]);
+    let j = 0;
+    for (let i = 0; i < a.length; i++) {
+      if (Math.floor(a[i] * 255) === bin) values[j++] = a[i];
+    }
+    return values.sort()[rank];
+  }
+
+  const lo = percentile(0.01);
+  const range = Math.max(percentile(0.99) - lo, 1e-6);
+  for (let i = 0; i < a.length; i++) a[i] = Math.min(1, Math.max(0, (a[i] - lo) / range));
+  return a;
 }
 
-export function deriveMaps(img) {
+export async function prepareMaps(img) {
   const w = MAP_WIDTH;
   const h = Math.max(2, Math.round((MAP_WIDTH * img.height) / img.width));
   const cv = document.createElement('canvas');
@@ -60,6 +74,24 @@ export function deriveMaps(img) {
   const g = cv.getContext('2d');
   g.drawImage(img, 0, 0, w, h);
   const px = g.getImageData(0, 0, w, h).data;
+  let worker;
+  try {
+    worker = new Worker(new URL('./map-worker.js', import.meta.url), { type: 'module' });
+    return await new Promise((resolve, reject) => {
+      worker.onmessage = (event) => resolve(event.data);
+      worker.onerror = reject;
+      worker.postMessage({ px, w, h }, [px.buffer]);
+    });
+  } catch {
+    // Module workers can be unavailable or blocked by the host's CSP.
+    return deriveMaps(g.getImageData(0, 0, w, h).data, w, h);
+  } finally {
+    worker?.terminate();
+  }
+}
+
+export function deriveMaps(px, w, h) {
+  const linear = Float64Array.from({ length: 256 }, (_, i) => (i / 255) ** 2.2);
   const L = new Float32Array(w * h);
   const tint = [0, 0, 0];
 
@@ -67,7 +99,7 @@ export function deriveMaps(img) {
     for (let x = 0; x < w; x++) {
       const i = (y * w + x) * 4;
       L[(h - 1 - y) * w + x] = (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
-      for (let k = 0; k < 3; k++) tint[k] += (px[i + k] / 255) ** 2.2;
+      for (let k = 0; k < 3; k++) tint[k] += linear[px[i + k]];
     }
   }
 
@@ -109,15 +141,11 @@ export function deriveMaps(img) {
     data[i * 4 + 3] = (0.5 + 0.5 * vy) * 255;
   }
 
-  const tex = new THREE.DataTexture(data, w, h, THREE.RGBAFormat);
-  tex.minFilter = tex.magFilter = THREE.LinearFilter;
-  tex.needsUpdate = true;
-
   let dominant = 0.5 * Math.atan2(sy, sx);
   if (Math.abs(Math.cos(dominant)) < 0.2) dominant = Math.PI / 2;
 
   return {
-    tex,
+    data, w, h,
     dominant,
     coherence: Math.hypot(sx, sy) / (w * h),
     tint: tint.map((v) => v / tmax),

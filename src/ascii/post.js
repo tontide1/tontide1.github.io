@@ -60,10 +60,7 @@ export function makePost(renderer, W, H, field, { samples = 4, palette = 1.0, th
     },
     renderScene(frame) {
       finalMat.uniforms.uFrame.value = frame % 997;
-      renderer.setRenderTarget(rt);
-      renderer.setClearColor(0x000000, 1);
-      renderer.clear();
-      renderer.render(field.scene, field.camera);
+      field.renderColor(rt);
     },
     output(mode) {
       if (mode === 'ascii') {

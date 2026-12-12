@@ -36,6 +36,12 @@ const COMMON = /* glsl */`
     for (int i = 0; i < 4; i++) { s += a * pnoise(p, per); p *= 2.0; per *= 2.0; a *= 0.5; }
     return s / 0.9375;
   }
+  vec2 windNoise(vec2 rq) {
+    float sub = pfbm(rq * 2.2 - vec2(8.0 * uT, 0.0), vec2(4.0, 1000.0)) * 2.0 - 1.0;
+    float gust = smoothstep(0.25, 0.9, (0.5 + 0.5 * sin(TAU * 1.6 * rq.x - TAU * 3.0 * uT))
+                 * (0.5 + 0.9 * pfbm(rq * 4.0 - vec2(8.0 * uT, 0.0), vec2(8.0, 1000.0))));
+    return vec2(sub, gust);
+  }
   vec3 toLin(vec3 c) { return pow(max(c, 0.0), vec3(2.2)); }
   vec2 isoOf(vec2 uv) { return vec2(uv.x * uRes.x / uRes.y, uv.y); }
   vec2 windFrame(vec2 q) { return vec2(dot(q, uWind), dot(q, vec2(-uWind.y, uWind.x))); }
@@ -66,6 +72,9 @@ const STRAND_VS = /* glsl */`
   varying vec2 vDir;
   varying float vS, vSide, vGust;
   const int SEG = ${SEG};
+  #ifdef CACHE_NOISE
+    uniform sampler2D tWind;
+  #endif
 
   void main() {
     vec4 m = texture(tMap, aRoot);
@@ -79,10 +88,14 @@ const STRAND_VS = /* glsl */`
     float combed = length(sv) > 1e-4 ? atan(d.y, d.x) : windAng;
     float base = mix(windAng + (fract(aParam.z * 0.731) - 0.5) * 0.9, combed, smoothstep(0.04, 0.3, length(sv)));
 
-    float sub = pfbm(rq * 2.2 - vec2(8.0 * uT, 0.0), vec2(4.0, 1000.0)) * 2.0 - 1.0;
+    #ifdef CACHE_NOISE
+      int cols = textureSize(tWind, 0).x;
+      vec2 noisePair = texelFetch(tWind, ivec2(gl_InstanceID % cols, gl_InstanceID / cols), 0).rg;
+    #else
+      vec2 noisePair = windNoise(rq);
+    #endif
+    float sub = noisePair.x, gust = noisePair.y;
     float lean = 0.3 * sin(TAU * uT);
-    float gust = smoothstep(0.25, 0.9, (0.5 + 0.5 * sin(TAU * 1.6 * rq.x - TAU * 3.0 * uT))
-                 * (0.5 + 0.9 * pfbm(rq * 4.0 - vec2(8.0 * uT, 0.0), vec2(8.0, 1000.0))));
     float amp = (1.05 + 0.6 * gust) * uAmp;
     float own = 0.12 * sin(TAU * 6.0 * uT + aParam.z) + 0.06 * sin(TAU * 9.0 * uT + aParam.z * 1.7);
     float L = aParam.x * (0.8 + 0.5 * m.g), W = aParam.y;
@@ -125,12 +138,18 @@ const STRAND_FS = /* glsl */`
   varying vec2 vRestUv;
   varying vec2 vDir;
   varying float vS, vSide, vGust;
+  #ifdef CACHE_NOISE
+    uniform sampler2D tSun;
+  #endif
   void main() {
     float s = clamp(vS, 0.0, 1.0);
     vec3 c = toLin(texture(tImg, vRestUv).rgb);
     c *= mix(0.72, 1.18, pow(s, 0.6)) * (1.0 - 0.22 * vSide * vSide);
-    vec2 uv = gl_FragCoord.xy / uRes;
-    float sun = sunPool(windFrame(isoOf(uv)));
+    #ifdef CACHE_NOISE
+      float sun = texelFetch(tSun, ivec2(gl_FragCoord.xy), 0).r;
+    #else
+      float sun = sunPool(windFrame(isoOf(gl_FragCoord.xy / uRes)));
+    #endif
     c *= mix(1.0, relight(vRestUv), 0.7) * poolTint(sun);
 
     vec3 T = normalize(vec3(vDir, 0.55));
@@ -176,29 +195,27 @@ function strandGeometry(rand, W, H, density) {
   geo.setIndex(index);
   geo.setAttribute('aStrand', new THREE.Float32BufferAttribute(base, 2));
   geo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array((SEG + 1) * 2 * 3), 3));
-  const root = new Float32Array(count * 2);
   const param = new Float32Array(count * 4);
   const depth = new Float32Array(count);
   const cols = Math.ceil(Math.sqrt(count * (W / H)));
   const rows = Math.ceil(count / cols);
+  const root = new Float32Array(cols * rows * 2);
   for (let i = 0; i < count; i++) {
     const cx = i % cols;
     const cy = Math.floor(i / cols) % rows;
     root[i * 2] = -0.04 + ((cx + rand()) / cols) * 1.06;
     root[i * 2 + 1] = -0.03 + ((cy + rand()) / rows) * 1.05;
-    param.set([
-      (48 + 62 * rand()) * scale,
-      ((3.0 + 2.4 * rand()) * scale) / Math.sqrt(density),
-      rand() * TAU,
-      (rand() - 0.5) * 0.6,
-    ], i * 4);
+    param[i * 4] = (48 + 62 * rand()) * scale;
+    param[i * 4 + 1] = ((3.0 + 2.4 * rand()) * scale) / Math.sqrt(density);
+    param[i * 4 + 2] = rand() * TAU;
+    param[i * 4 + 3] = (rand() - 0.5) * 0.6;
     depth[i] = rand();
   }
   geo.setAttribute('aRoot', new THREE.InstancedBufferAttribute(root, 2));
   geo.setAttribute('aParam', new THREE.InstancedBufferAttribute(param, 4));
   geo.setAttribute('aDepth', new THREE.InstancedBufferAttribute(depth, 1));
   geo.instanceCount = count;
-  return { geo, count };
+  return { geo, count, root, cols, rows };
 }
 
 export function buildField(renderer, opts) {
@@ -208,9 +225,14 @@ export function buildField(renderer, opts) {
   photo.generateMipmaps = true;
   photo.needsUpdate = true;
 
+  const { data, w, h } = opts.maps;
+  const map = new THREE.DataTexture(data, w, h, THREE.RGBAFormat);
+  map.minFilter = map.magFilter = THREE.LinearFilter;
+  map.needsUpdate = true;
+
   const uniforms = {
     tImg: { value: photo },
-    tMap: { value: opts.maps.tex },
+    tMap: { value: map },
     uRes: { value: new THREE.Vector2(W, H) },
     uT: { value: 0 },
     uWind: { value: new THREE.Vector2(Math.cos(opts.wind), Math.sin(opts.wind)) },
@@ -230,26 +252,81 @@ export function buildField(renderer, opts) {
     depthWrite: false,
   });
   const ground = new THREE.Mesh(groundGeo, groundMat);
-  ground.renderOrder = -1;
+  // Background depth is behind all strands; shade only uncovered samples.
+  ground.renderOrder = 1;
 
+  // Evaluate wind once per strand (shared by both passes and all 16 vertices)
+  // and sunlight once per screen pixel. Keep direct evaluation on half-float-only GPUs.
+  const { geo, count, root, cols, rows } = strandGeometry(mulberry32(640), W, H, opts.density);
+  const cacheNoise = renderer.extensions.has('EXT_color_buffer_float');
+  const defines = cacheNoise ? { CACHE_NOISE: 1 } : {};
+  const passes = [];
+  let roots;
+  if (cacheNoise) {
+    roots = new THREE.DataTexture(root, cols, rows, THREE.RGFormat, THREE.FloatType);
+    roots.needsUpdate = true;
+    uniforms.tRoots = { value: roots };
+
+    function noisePass(width, height, format, fragment) {
+      const target = new THREE.WebGLRenderTarget(width, height, {
+        type: THREE.FloatType, format, depthBuffer: false,
+        minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter,
+      });
+      const material = new THREE.ShaderMaterial({
+        uniforms, vertexShader: QUAD_VS, fragmentShader: COMMON + fragment,
+        depthTest: false, depthWrite: false,
+      });
+      passes.push({ target, material });
+      return { value: target.texture };
+    }
+
+    uniforms.tWind = noisePass(cols, rows, THREE.RGFormat, /* glsl */`
+      uniform sampler2D tRoots;
+      void main() {
+        vec2 root = texelFetch(tRoots, ivec2(gl_FragCoord.xy), 0).rg;
+        gl_FragColor = vec4(windNoise(windFrame(isoOf(root))), 0.0, 1.0);
+      }`);
+    uniforms.tSun = noisePass(W, H, THREE.RedFormat, /* glsl */`
+      void main() {
+        float sun = sunPool(windFrame(isoOf(gl_FragCoord.xy / uRes)));
+        gl_FragColor = vec4(sun, 0.0, 0.0, 1.0);
+      }`);
+  }
   const colorMat = new THREE.ShaderMaterial({
+    defines,
     uniforms,
     vertexShader: STRAND_VS,
     fragmentShader: STRAND_FS,
     side: THREE.DoubleSide,
   });
   const dirMat = new THREE.ShaderMaterial({
+    defines,
     uniforms,
     vertexShader: STRAND_VS,
     fragmentShader: DIR_FS,
     side: THREE.DoubleSide,
   });
 
-  const { geo, count } = strandGeometry(mulberry32(640), W, H, opts.density);
   const strands = new THREE.Mesh(geo, colorMat);
   for (const m of [ground, strands]) {
     m.frustumCulled = false;
     scene.add(m);
+  }
+
+  function renderColor(target) {
+    if (cacheNoise) {
+      strands.visible = false;
+      for (const pass of passes) {
+        ground.material = pass.material;
+        renderer.setRenderTarget(pass.target);
+        renderer.render(scene, camera);
+      }
+      ground.material = groundMat;
+      strands.visible = true;
+    }
+    renderer.setRenderTarget(target);
+    renderer.setClearColor(0x000000, 1);
+    renderer.render(scene, camera);
   }
 
   function renderDirection(target) {
@@ -257,7 +334,6 @@ export function buildField(renderer, opts) {
     ground.visible = false;
     renderer.setRenderTarget(target);
     renderer.setClearColor(0x000000, 0);
-    renderer.clear();
     renderer.render(scene, camera);
     strands.material = colorMat;
     ground.visible = true;
@@ -275,12 +351,18 @@ export function buildField(renderer, opts) {
 
   function dispose() {
     photo.dispose();
+    map.dispose();
     geo.dispose();
     groundGeo.dispose();
+    roots?.dispose();
+    for (const pass of passes) {
+      pass.target.dispose();
+      pass.material.dispose();
+    }
     groundMat.dispose();
     colorMat.dispose();
     dirMat.dispose();
   }
 
-  return { scene, camera, count, update, renderDirection, dispose };
+  return { count, update, renderColor, renderDirection, dispose };
 }
