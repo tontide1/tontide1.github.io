@@ -49,7 +49,7 @@ function renderFallbackAscii(container) {
   container.appendChild(pre);
 }
 
-export async function initHeroAscii() {
+export async function initHeroAscii(themeController) {
   const hero = document.getElementById('hero');
   const canvas = document.getElementById('hero-ascii-canvas');
   const telemetryEl = document.getElementById('hud-telemetry');
@@ -66,6 +66,9 @@ export async function initHeroAscii() {
   let palette = 'nord'; // 'nord' | 'sun'
   let paletteMix = 1.0;
   let targetPalette = 1.0;
+  let theme = themeController?.getTheme?.() || 'nord-night';
+  let targetTheme = theme === 'frost-storm' ? 1.0 : 0.0;
+  let themeMix = targetTheme;
   let userPaused = prefersReducedMotion;
   let inViewport = true;
   let tabHidden = document.hidden;
@@ -163,7 +166,7 @@ export async function initHeroAscii() {
       amp: 1.0,
       density,
     });
-    post = makePost(renderer, W, H, field, { samples, palette: paletteMix });
+    post = makePost(renderer, W, H, field, { samples, palette: paletteMix, theme: themeMix });
     updateTelemetry(true);
   }
 
@@ -171,6 +174,7 @@ export async function initHeroAscii() {
     if (!field || !post) return;
     field.update(t, currentWind, cursor);
     post.setPalette(paletteMix);
+    post.setTheme(themeMix);
     post.renderScene(frame++);
     post.output(mode);
   }
@@ -199,8 +203,9 @@ export async function initHeroAscii() {
     const t = (elapsedSim % LOOP) / LOOP;
     frozenPhase = t;
 
-    // Damped palette transition
+    // Damped palette & theme transitions
     paletteMix += (targetPalette - paletteMix) * Math.min(1, dt * 8.5);
+    themeMix += (targetTheme - themeMix) * Math.min(1, dt * 8.5);
     // Damped wind & cursor decay
     currentWind += (baseWind + targetWindOffset - currentWind) * Math.min(1, dt * 3.5);
     cursor.strength += (targetCursorStrength - cursor.strength) * Math.min(1, dt * 6.0);
@@ -284,6 +289,15 @@ export async function initHeroAscii() {
     }
   });
 
+  themeController?.subscribe?.((nextTheme) => {
+    theme = nextTheme;
+    targetTheme = nextTheme === 'frost-storm' ? 1.0 : 0.0;
+    if (!shouldAnimate()) {
+      themeMix = targetTheme;
+      renderOneFrame(frozenPhase);
+    }
+  });
+
   // Pointer breeze on desktop
   hero.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
@@ -331,6 +345,7 @@ export async function initHeroAscii() {
     getState: () => ({
       mode,
       palette,
+      theme,
       paused: userPaused,
       width: W,
       height: H,

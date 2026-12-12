@@ -39,21 +39,32 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-:root {
+:root,
+html[data-theme="nord-night"] {
+  /* Omarchy nord-night/colors.toml — Tokyo Night Storm surfaces + Nord Frost accents */
   --bg-void: #0f0f14;
   --bg-panel: #16161e;
   --bg-main: #1a1b26;
   --bg-surface: #24283b;
   --bg-hover: #33415c;
+  --portrait-stage-bg: #0c0f18;
+
+  --void-rgb: 15, 15, 20;
+  --panel-rgb: 22, 22, 30;
+  --surface-rgb: 36, 40, 59;
+  --nav-bg: rgba(15, 15, 20, 0.88);
+  --hud-bg: rgba(15, 15, 20, 0.84);
+  --btn-bg: rgba(22, 22, 30, 0.88);
 
   --border-subtle: #313852;
   --border-muted: #4c566a;
   --border-focus: #88c0d0;
 
   --text-primary: #d8dee9;
+  --text-light: #e5e9f0;
   --text-bright: #eceff4;
   --text-secondary: #9aa5bb;
-  --text-muted: #78849b;
+  --text-muted: #737d90;
 
   --accent-frost: #88c0d0;
   --accent-blue: #7aa2f7;
@@ -69,4 +80,40 @@
 
   --container-max: 1140px;
   --nav-height: 58px;
+}
+
+html[data-theme="frost-storm"] {
+  /* Omarchy frost-storm/{colors.toml,shell.toml} — Deep Midnight Storm + Crisp Frosted Glass */
+  --bg-void: #090b12;
+  --bg-panel: #0e111a;
+  --bg-main: #131622;
+  --bg-surface: #1e2336;
+  --bg-hover: #2b426b;
+  --portrait-stage-bg: #090b12;
+
+  --void-rgb: 9, 11, 18;
+  --panel-rgb: 14, 17, 26;
+  --surface-rgb: 30, 35, 54;
+  --nav-bg: rgba(14, 17, 26, 0.85);
+  --hud-bg: rgba(19, 22, 34, 0.88);
+  --btn-bg: rgba(14, 17, 26, 0.88);
+
+  --border-subtle: #2b354a;
+  --border-muted: #67758f;
+  --border-focus: #7eb8cc;
+
+  --text-primary: #dce2ec;
+  --text-light: #e6ebf3;
+  --text-bright: #eef2f7;
+  --text-secondary: #8794aa;
+  --text-muted: #67758f;
+
+  --accent-frost: #7eb8cc;
+  --accent-blue: #7f9fd6;
+  --accent-cyan: #73bab0;
+  --accent-green: #9cc094;
+  --accent-purple: #b895c9;
+  --accent-yellow: #dec892;
+  --accent-orange: #d4967d;
+  --accent-red: #cf7884;
 }

@@ -89,7 +89,7 @@ function buildAtlasTexture() {
 const QUAD_VS = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
 
 export class AsciiStrokes {
-  constructor(renderer, W, H, { sat = 0.97, glyphBoost = 2.0, highlightBoost = 1.3, lift = 1.0, palette = 1.0 } = {}) {
+  constructor(renderer, W, H, { sat = 0.97, glyphBoost = 2.0, highlightBoost = 1.3, lift = 1.0, palette = 1.0, theme = 0.0 } = {}) {
     this.renderer = renderer;
     const cols = Math.ceil(W / CELL_W);
     const rows = Math.ceil(H / CELL_H);
@@ -142,11 +142,12 @@ export class AsciiStrokes {
         uHighlightBoost: { value: highlightBoost },
         uLift: { value: lift },
         uPalette: { value: palette },
+        uTheme: { value: theme },
       },
       vertexShader: QUAD_VS,
       fragmentShader: /* glsl */`
         uniform sampler2D tCells, tAtlas; uniform vec2 uCell, uGrid, uRes;
-        uniform float uCount, uStrokes, uSat, uGlyphBoost, uHighlightBoost, uLift, uPalette;
+        uniform float uCount, uStrokes, uSat, uGlyphBoost, uHighlightBoost, uLift, uPalette, uTheme;
         uniform float uCover[${RAMP.length + BINS * WEIGHTS.length}];
         float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
         void main() {
@@ -186,14 +187,15 @@ export class AsciiStrokes {
           float vig = 1.0 - 0.22 * pow(clamp(dot(vg, vg) * 2.4, 0.0, 1.0), 1.6);
           sunCol *= vig;
 
-          // Nord Night Moonlit Meadow grade
-          vec3 voidNight = vec3(0.059, 0.059, 0.078);   // #0f0f14
-          vec3 deepMoss  = vec3(0.110, 0.165, 0.205);
-          vec3 nordGreen = vec3(0.639, 0.745, 0.549);   // #a3be8c
-          vec3 nordCyan  = vec3(0.561, 0.737, 0.733);   // #8fbcbb
-          vec3 nordFrost = vec3(0.533, 0.753, 0.816);   // #88c0d0
-          vec3 tokyoBlue = vec3(0.478, 0.635, 0.969);   // #7aa2f7
-          vec3 nordSnow  = vec3(0.847, 0.871, 0.914);   // #d8dee9
+          // Nord Night (uTheme=0) <-> Frost Storm (uTheme=1) Moonlit Meadow grade
+          float th = clamp(uTheme, 0.0, 1.0);
+          vec3 voidNight = mix(vec3(0.059, 0.059, 0.078), vec3(0.035, 0.043, 0.071), th);
+          vec3 deepMoss  = mix(vec3(0.110, 0.165, 0.205), vec3(0.075, 0.129, 0.192), th);
+          vec3 nordGreen = mix(vec3(0.639, 0.745, 0.549), vec3(0.612, 0.753, 0.580), th);
+          vec3 nordCyan  = mix(vec3(0.561, 0.737, 0.733), vec3(0.451, 0.729, 0.690), th);
+          vec3 nordFrost = mix(vec3(0.533, 0.753, 0.816), vec3(0.494, 0.722, 0.800), th);
+          vec3 tokyoBlue = mix(vec3(0.478, 0.635, 0.969), vec3(0.498, 0.624, 0.839), th);
+          vec3 nordSnow  = mix(vec3(0.847, 0.871, 0.914), vec3(0.863, 0.886, 0.925), th);
 
           float hueShift = clamp((c.g - c.b) * 1.4, -0.25, 0.25);
           vec3 nordBase = mix(nordCyan, nordGreen, clamp(0.55 + hueShift, 0.0, 1.0));
@@ -217,6 +219,10 @@ export class AsciiStrokes {
 
   setPalette(v) {
     this.drawMat.uniforms.uPalette.value = v;
+  }
+
+  setTheme(v) {
+    this.drawMat.uniforms.uTheme.value = v;
   }
 
   pass(material, target) {

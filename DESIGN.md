@@ -10,7 +10,7 @@ Authoritative UI/UX defaults for `tontide1.github.io`. Every visual change prese
 
 ## Palette & Contrast (`styles/tokens.css`)
 
-Tokens derive from `tontide1/nord-night-theme`:
+Tokens derive from `tontide1`'s Omarchy themes — `nord-night` (default) and `frost-storm` (`html[data-theme="frost-storm"]`), synchronized via `[THEME: NORD NIGHT | FROST STORM]` in the Navbar, `[STYLE: NORD NIGHT | FROST STORM]` in `PORTRAIT.ASC`, and `uTheme` in Hero WebGL2:
 
 - **Surfaces**: `--bg-void` (`#0f0f14`, Hero night base, navbar/footer bars, `<pre>` stages) -> `--bg-main` (`#1a1b26`, page background) -> `--bg-panel` (`#16161e`, resting `.tui-box`) -> `--bg-surface` (`#24283b`, hovered/focused `.tui-box`).
 - **Accents**: `--accent-frost` (`#88c0d0`, primary interactive borders, labels, primary CTA), `--accent-cyan` (`#8fbcbb`, subtitles & prompt operators), `--accent-green` (`#a3be8c`, online/live badges & shell prompts), `--accent-blue` (`#7aa2f7`, paths & highlight glints).
@@ -34,7 +34,7 @@ Tokens derive from `tontide1/nord-night-theme`:
 
 - **`.tui-box` 4-corner alignment (`styles/tui.css`)**: form all 4 corners using `1px` CSS geometric borders (`.tui-box-top .tui-corner` + `.tui-box-body`) so top, side, and bottom lines meet at exact 90° pixel intersections at every zoom level. Keep `.tui-corner` text `font-size: 0` and hover `box-shadow` limited to soft drop shadows without outer `1px` rings.
 - **Box labels never break the frame**: `.tui-box` keeps `min-width: 0` (grid items must not be floored at min-content) and `.tui-box-label` truncates with `min-width: 0` + `text-overflow: ellipsis` + `nowrap`, so a long repo title ellipsizes while the right `│`/`─┐` stay on the frame edge.
-- **ASCII portrait (`src/ui/ascii-portrait.js`)**: the `01 // ABOUT` panel renders the lossless `./assets/portrait.webp` artwork on `<canvas>` in `FROST++` mode, `[STYLE: FROST++ | MATRIX]` applies a cached per-pixel phosphor-green LUT while switching its `.tui-box` theme, and a non-empty `avatarUrl` in `src/profile-data.js` replaces it with the photo converted through a ` .:-=+*#%@` luminance ramp.
+- **ASCII portrait (`src/ui/ascii-portrait.js`)**: the `01 // ABOUT` panel renders the lossless `./assets/portrait.webp` artwork on `<canvas>` in `Nord Night` mode, switches to a calibrated `Frost Storm` color grade when `html[data-theme="frost-storm"]` is active (via `[STYLE: NORD NIGHT | FROST STORM]` or Navbar `[THEME]`), and a non-empty `avatarUrl` in `src/profile-data.js` replaces it with the photo converted through a ` .:-=+*#%@` luminance ramp.
 - **Bracket controls**: label buttons in uppercase monospace brackets (`[ GET_IN_TOUCH -> ]`, `[ COPY_EMAIL ]`) that invert to `--accent-frost` fill with `--bg-void` text on hover/focus.
 - **Project ASCII diagrams (`asciiFrames` in `src/profile-data.js`)**: open every featured project card with a `44`-code-point-wide multi-frame `<pre>` architecture/TUI diagram using strictly `JetBrains Mono` `1ch` characters (`0x20..0x7E` and `U+2500..259F`) so right-hand `│` walls never drift.
 - **Statusline footer**: a `NORMAL` mode chip followed by `main`, then copyright and `[ ^ TOP ]`. No encoding, theme, or engine tokens — the bar stays a two-item status readout.
@@ -42,4 +42,4 @@ Tokens derive from `tontide1/nord-night-theme`:
 ## Kinetic Motion & Responsive Breakpoints
 
 - **60fps terminal micro-motions**: Hero typed-role loop, one-shot ASCII scramble/decode on `.section-title` scroll-in, 2-frame hover cycling on `.project-ascii-stage`, and blinking block cursor `█` — all disabled or static when `prefers-reduced-motion: reduce` matches (CSS media query in `styles/tui.css`, `matchMedia` guards in `src/ui/kinetic-tui.js` and `src/ascii/hero-controller.js`).
-- **Breakpoints**: collapse navbar links into `[ ≡ MENU ]` drawer at `<= 1024px`; stack 2-column grids (`About`, `Projects`, `Open Source`, `Skills`, `Contact`) to 1 column at `<= 860px`; scale `.ascii-banner` and `.project-ascii-stage pre` with `clamp()` so `320px` and `390px` viewports have zero horizontal overflow.
+- **Breakpoints**: collapse navbar links into `[ ≡ MENU ]` drawer at `<= 1120px`; stack 2-column grids (`About`, `Projects`, `Open Source`, `Skills`, `Contact`) to 1 column at `<= 860px`; scale `.ascii-banner` and `.project-ascii-stage pre` with `clamp()` so `320px` and `390px` viewports have zero horizontal overflow.

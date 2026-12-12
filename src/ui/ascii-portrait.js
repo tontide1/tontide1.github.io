@@ -1,6 +1,6 @@
 // Renders the [ PORTRAIT.ASC ] window in 01 // ABOUT.
-// Default mode blits the lossless ./assets/portrait.webp artwork onto <canvas>
-// for FROST++, and applies a cached per-pixel phosphor LUT for MATRIX.
+// Blits lossless ./assets/portrait.webp onto <canvas> for Nord Night,
+// and applies a cached per-pixel Frost Storm color grade when active.
 // Supports user-supplied avatarUrl overrides via <pre> luminance-ramp conversion.
 
 const FALLBACK_ASCII = [
@@ -21,9 +21,8 @@ const FALLBACK_ASCII = [
 ];
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-const lerp = (a, b, t) => a + (b - a) * t;
 
-function buildMatrixCanvas(sourceImg) {
+function buildFrostStormCanvas(sourceImg) {
   const w = sourceImg.naturalWidth;
   const h = sourceImg.naturalHeight;
   const off = document.createElement('canvas');
@@ -35,34 +34,49 @@ function buildMatrixCanvas(sourceImg) {
   const d = imgData.data;
 
   for (let i = 0; i < d.length; i += 4) {
-    const r = d[i];
-    const g = d[i + 1];
-    const b = d[i + 2];
-    const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
-    if (mx <= 26) {
-      d[i] = 15;
-      d[i + 1] = 15;
-      d[i + 2] = 20;
+    const nr = clamp01((d[i] - 12) / 243);
+    const ng = clamp01((d[i + 1] - 15) / 240);
+    const nb = clamp01((d[i + 2] - 24) / 231);
+    const mx = nr > ng ? (nr > nb ? nr : nb) : (ng > nb ? ng : nb);
+    if (mx <= 0.004) {
+      d[i] = 9;
+      d[i + 1] = 11;
+      d[i + 2] = 18;
       continue;
     }
-    const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
-    const s = clamp01((mx - 26) / 229);
-    const sg = Math.pow(s, 1.02);
-    const lum = clamp01((0.2126 * r + 0.7152 * g + 0.0722 * b - 16) / 239);
-    const warmth = clamp01((r - b) / 120);
-    const whiteness = clamp01((mn - 135) / 110);
+    const lum = 0.2126 * nr + 0.7152 * ng + 0.0722 * nb;
 
-    const rc = 15 + 38 * Math.pow(lum, 1.15);
-    const gc = 15 + 225 * sg;
-    const bc = 20 + 58 * Math.pow(lum, 1.05);
+    let sr = lum + (nr - lum) * 0.8;
+    let sg = lum + (ng - lum) * 0.82;
+    let sb = lum + (nb - lum) * 0.8;
 
-    const rw = rc + warmth * 122 * sg;
-    const gw = Math.min(255, gc + warmth * 28 * sg);
-    const bw = lerp(bc, 20, 0.45 * warmth);
+    // Tame electric Tokyo blue (#7aa2f7 -> #7f9fd6)
+    const blueExcess = clamp01(nb - Math.max(nr, ng * 0.92));
+    sb -= blueExcess * 0.2;
+    sr += blueExcess * 0.04;
+    sg += blueExcess * 0.02;
 
-    d[i] = Math.round(lerp(rw, 220, whiteness * 0.84));
-    d[i + 1] = Math.round(lerp(gw, 255, whiteness * 0.9));
-    d[i + 2] = Math.round(lerp(bw, 228, whiteness * 0.84));
+    // Ice-frost (#88c0d0 -> #7eb8cc) & glacial-teal (#8fbcbb -> #73bab0)
+    const coolCyan = clamp01(Math.min(ng, nb) - nr);
+    sr -= coolCyan * 0.18;
+    sg += coolCyan * 0.02;
+    sb += coolCyan * 0.1;
+
+    // Cool mint-sage grass (#a3be8c -> #9cc094)
+    const greenDom = clamp01(ng - Math.max(nr, nb));
+    sr -= greenDom * 0.18;
+    sg += greenDom * 0.1;
+    sb += greenDom * 0.08;
+
+    // Frosted rose-coral & champagne gold (#ebcb8b -> #dec892, #e06c75 -> #cf7884)
+    const redDom = clamp01(nr - Math.max(ng, nb));
+    sr += redDom * 0.06;
+    sg += redDom * 0.06;
+    sb += redDom * 0.08;
+
+    d[i] = Math.round(clamp01((9 + sr * 244) / 255) * 255);
+    d[i + 1] = Math.round(clamp01((11 + sg * 244) / 255) * 255);
+    d[i + 2] = Math.round(clamp01((18 + sb * 242) / 255) * 255);
   }
 
   octx.putImageData(imgData, 0, 0);
@@ -91,20 +105,14 @@ function imageToAscii(img, cols = 64, rows = 38) {
   return lines;
 }
 
-export function mountAsciiPortrait(avatarUrl) {
+export function mountAsciiPortrait(avatarUrl, themeController) {
   const canvas = document.getElementById('about-portrait-canvas');
   const pre = document.getElementById('about-portrait-pre');
-  const toggleBtn = document.getElementById('portrait-style-btn');
-  const box = document.getElementById('portrait-box') || (canvas || pre)?.closest('.tui-box');
   if (!canvas && !pre) return;
 
-  const STYLE_LABELS = {
-    frost: '[STYLE: FROST++]',
-    matrix: '[STYLE: MATRIX]',
-  };
-  let style = 'frost';
+  let currentTheme = themeController?.getTheme?.() || 'nord-night';
   let loadedImg = null;
-  let matrixBuffer = null;
+  let frostStormBuffer = null;
 
   const paintCanvas = () => {
     if (!canvas || !loadedImg) return;
@@ -114,9 +122,9 @@ export function mountAsciiPortrait(avatarUrl) {
       canvas.height = loadedImg.naturalHeight;
     }
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (style === 'matrix') {
-      if (!matrixBuffer) matrixBuffer = buildMatrixCanvas(loadedImg);
-      ctx.drawImage(matrixBuffer, 0, 0);
+    if (currentTheme === 'frost-storm') {
+      if (!frostStormBuffer) frostStormBuffer = buildFrostStormCanvas(loadedImg);
+      ctx.drawImage(frostStormBuffer, 0, 0);
     } else {
       ctx.drawImage(loadedImg, 0, 0);
     }
@@ -152,16 +160,8 @@ export function mountAsciiPortrait(avatarUrl) {
     portraitImg.src = './assets/portrait.webp';
   }
 
-  if (toggleBtn) {
-    box?.setAttribute('data-portrait-style', style);
-    toggleBtn.textContent = STYLE_LABELS[style];
-
-    toggleBtn.addEventListener('click', () => {
-      style = style === 'frost' ? 'matrix' : 'frost';
-      box?.setAttribute('data-portrait-style', style);
-      pre?.classList.toggle('matrix', style === 'matrix');
-      toggleBtn.textContent = STYLE_LABELS[style];
-      paintCanvas();
-    });
-  }
+  themeController?.subscribe?.((nextTheme) => {
+    currentTheme = nextTheme;
+    paintCanvas();
+  });
 }
