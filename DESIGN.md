@@ -18,9 +18,10 @@ Tokens derive from `tontide1/nord-night-theme`:
 
 ## Typography Pairing
 
-- **`--font-mono` (`JetBrains Mono`)**: all TUI chrome, ASCII section banners, project ASCII diagrams, ASCII portrait, navbar, HUD, headings, metadata, `[ ACTION ]` buttons, and `[Tag]` chips.
-- **`--font-sans` (`Inter`)**: multi-line prose paragraphs and CV bullet descriptions inside `.tui-box-body` for comfortable long-form reading.
-- **Loading**: both families come from the Google Fonts stylesheet linked in `index.html` (`display=swap`). No font binaries are committed; the zero-build contract holds by keeping every asset a plain static file.
+- **`--font-mono` (`JetBrains Mono`, variable `100..800`)**: all TUI chrome, ASCII section banners, project ASCII diagrams, ASCII portrait, navbar, HUD, headings, metadata, `[ ACTION ]` buttons, and `[Tag]` chips.
+- **`--font-sans` (`Space Grotesk`, variable `300..700`)**: multi-line prose paragraphs and CV bullet descriptions inside `.tui-box-body` for comfortable long-form reading.
+- **Self-hosted, zero third-party font origin**: every family is a variable WOFF2 in `assets/fonts/`, declared with `@font-face` in `styles/tokens.css`, and `index.html` preloads only the mono file. No `fonts.googleapis.com`/`fonts.gstatic.com` links or preconnects; the `*-OFL.txt` notices ship next to the binaries.
+- **Mono coverage is load-bearing**: the mono face carries `U+2500..259F` (box drawing, block elements), arrows, and math symbols, so the `44`-column ASCII diagrams and box glyphs never fall back to a system font. The sans face ships latin, latin-ext, and vietnamese slices split by `unicode-range`.
 
 ## Hero `living-ascii` Backdrop (`src/ascii/`)
 

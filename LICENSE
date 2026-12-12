@@ -36,3 +36,13 @@ furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
+
+---
+
+Font Licenses (`assets/fonts/`):
+
+JetBrains Mono and Space Grotesk are bundled under the SIL Open Font License,
+Version 1.1. The full license texts ship next to the font binaries:
+
+- `assets/fonts/jetbrains-mono-OFL.txt`
+- `assets/fonts/space-grotesk-OFL.txt`

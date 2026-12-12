@@ -22,6 +22,7 @@ Zero-build static portfolio for GitHub Pages (`index.html` + Vanilla ESM + CDN `
 - **Attribution lives only in `LICENSE`**: the third-party MIT notices (including `living-ascii` and `assets/grass.png`) stay there. Do not add credit chips to the HUD or footer, and do not re-add attribution comments in `src/`.
 - **Minimal chrome**: the hero HUD carries telemetry plus the three `MODE`/`PALETTE`/`STATE` toggles only; the footer statusline stays `NORMAL` + `main` + copyright + `[ ^ TOP ]`. Nothing else in either bar without a design revision.
 - **No horizontal overflow**: `.tui-box` keeps `min-width: 0` so grid tracks never grow past their column, and box labels truncate with ellipsis instead of pushing the right `│` wall.
+- **Self-hosted fonts**: families live in `assets/fonts/` as variable WOFF2 and are declared in `styles/tokens.css`. Do not add Google Fonts links or preconnects; keep the `*-OFL.txt` notices with the binaries and keep the mono face's `U+2500..259F` coverage so ASCII diagrams never fall back to a system font.
 
 ## Verification
 

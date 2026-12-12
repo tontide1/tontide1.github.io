@@ -18,6 +18,7 @@ Personal portfolio built with zero-build Vanilla ES Modules, a **living-ascii** 
 - Vanilla ES Modules, no framework, no bundler
 - `three@0.169.0` WebGL2 (`ASCII` stroke shader, `FLOW` graded shader) loaded from a CDN importmap
 - Hand-written CSS (`styles/tokens.css`, `layout.css`, `tui.css`)
+- Self-hosted variable fonts: `JetBrains Mono` (`100..800`, full box-drawing/block/arrow coverage) and `Space Grotesk` (`300..700`, latin + latin-ext + vietnamese) in `assets/fonts/`, SIL OFL 1.1
 - GitHub Pages hosting (`main` branch, `.nojekyll`)
 
 ## Customizing Your CV
@@ -36,4 +37,4 @@ Then open `http://127.0.0.1:8123`.
 
 ## License
 
-Own code: MIT. Third-party MIT notices, including the `living-ascii` shader source and `assets/grass.png`, are collected in [`LICENSE`](./LICENSE) — the only place attribution is declared.
+Own code: MIT. Third-party MIT notices, including the `living-ascii` shader source and `assets/grass.png`, are collected in [`LICENSE`](./LICENSE). The bundled fonts are SIL OFL 1.1; their license texts sit next to the binaries in `assets/fonts/`.
