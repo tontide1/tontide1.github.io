@@ -5,6 +5,7 @@
   --box-bg: var(--bg-panel);
   display: flex;
   flex-direction: column;
+  min-width: 0;
   background: transparent;
   transition: box-shadow 0.25s ease;
 }
@@ -58,10 +59,15 @@
 }
 
 .tui-box-label {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
+  flex-shrink: 1;
+  min-width: 0;
+  display: block;
+  align-self: stretch;
   padding: 0 8px;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--accent-frost);
   font-weight: 600;
   letter-spacing: 0.04em;
