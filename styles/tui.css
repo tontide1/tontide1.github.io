@@ -1,57 +1,67 @@
 /* Pure TUI Box-Drawing Components, ASCII Banners, Buttons, and Tags */
 
 .tui-box {
+  --box-border: var(--border-subtle);
+  --box-bg: var(--bg-panel);
   display: flex;
   flex-direction: column;
-  background: var(--bg-panel);
-  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  background: transparent;
+  transition: box-shadow 0.25s ease;
 }
 
 .tui-box:hover,
 .tui-box:focus-within {
-  background: var(--bg-surface);
-  box-shadow: 0 0 0 1px rgba(136, 192, 208, 0.2), 0 12px 32px rgba(15, 15, 20, 0.55);
+  --box-border: var(--accent-frost);
+  --box-bg: var(--bg-surface);
+  box-shadow: 0 12px 32px rgba(15, 15, 20, 0.55);
 }
 
-.tui-box-top,
-.tui-box-bottom {
+.tui-box-top {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  align-items: stretch;
+  gap: 0;
+  height: 20px;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  line-height: 1;
-  color: var(--border-muted);
+  line-height: 20px;
+  background: linear-gradient(to bottom, transparent 10px, var(--box-bg) 10px);
   user-select: none;
-  transition: color 0.25s ease;
 }
 
-.tui-box:hover .tui-box-top,
-.tui-box:hover .tui-box-bottom,
-.tui-box:focus-within .tui-box-top,
-.tui-box:focus-within .tui-box-bottom {
-  color: var(--accent-frost);
-}
-
-.tui-corner {
+.tui-box-top .tui-corner {
   flex-shrink: 0;
-  font-weight: 600;
+  width: 14px;
+  height: 10px;
+  align-self: flex-end;
+  font-size: 0;
+  color: transparent;
+  overflow: hidden;
+  border-top: 1px solid var(--box-border);
+  transition: border-color 0.25s ease;
 }
 
-.tui-rule {
+.tui-box-top .tui-corner:first-child {
+  border-left: 1px solid var(--box-border);
+}
+
+.tui-box-top .tui-corner:last-child {
+  border-right: 1px solid var(--box-border);
+}
+
+.tui-box-top .tui-rule {
   flex: 1;
-  height: 1px;
-  background: var(--border-subtle);
-  transition: background-color 0.25s ease;
-}
-
-.tui-box:hover .tui-rule,
-.tui-box:focus-within .tui-rule {
-  background: var(--accent-frost);
+  height: 10px;
+  align-self: flex-end;
+  background: transparent;
+  border-top: 1px solid var(--box-border);
+  transition: border-color 0.25s ease;
 }
 
 .tui-box-label {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
   color: var(--accent-frost);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -59,22 +69,25 @@
 
 .tui-box-meta {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
   color: var(--text-secondary);
   font-size: 0.75rem;
 }
 
 .tui-box-body {
-  border-left: 1px solid var(--border-subtle);
-  border-right: 1px solid var(--border-subtle);
-  padding: 20px 22px;
+  background: var(--box-bg);
+  border-left: 1px solid var(--box-border);
+  border-right: 1px solid var(--box-border);
+  border-bottom: 1px solid var(--box-border);
+  padding: 14px 22px 20px;
   flex: 1;
-  transition: border-color 0.25s ease;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
-.tui-box:hover .tui-box-body,
-.tui-box:focus-within .tui-box-body {
-  border-left-color: var(--accent-frost);
-  border-right-color: var(--accent-frost);
+.tui-box-bottom {
+  display: none;
 }
 
 /* Section Headers with ASCII Banner */
