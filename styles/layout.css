@@ -312,26 +312,115 @@ a:hover {
 /* About Section */
 .about-grid {
   display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
+  grid-template-columns: 384px minmax(0, 1fr);
   gap: 24px;
   align-items: stretch;
 }
 
+.portrait-box {
+  --p-frost: var(--accent-frost);
+  --p-bright: var(--text-bright);
+  --p-blue: var(--accent-blue);
+  --p-dim: #3d4b6e;
+  --p-gold: var(--accent-yellow);
+  --p-red: #e06c75;
+  --p-green: var(--accent-green);
+  --p-stage-border: var(--border-subtle);
+}
+
+.portrait-box[data-portrait-style="matrix"] {
+  --box-border: #2ea043;
+  --p-frost: #39d353;
+  --p-bright: #dcffe4;
+  --p-blue: #26a641;
+  --p-dim: #14532d;
+  --p-gold: #b6ff5c;
+  --p-red: #7dff9b;
+  --p-green: #4ade80;
+  --p-stage-border: #236b35;
+}
+
+.portrait-box[data-portrait-style="matrix"] .tui-box-label {
+  color: #4ade80;
+}
+
+.portrait-box[data-portrait-style="matrix"] #portrait-style-btn {
+  color: #4ade80;
+  border-color: #236b35;
+}
+
+.portrait-box[data-portrait-style="matrix"] #portrait-style-btn:hover,
+.portrait-box[data-portrait-style="matrix"] #portrait-style-btn:focus-visible {
+  background: #4ade80;
+  color: var(--bg-void);
+  border-color: #4ade80;
+}
+
+.portrait-box-body {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 18px;
+}
+
+.portrait-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .portrait-pre {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  line-height: 1.15;
-  color: var(--accent-frost);
+  font-size: clamp(3.6px, calc((100cqi - 14px) / 46.6), 8.5px);
+  line-height: 1.1;
+  color: var(--p-frost);
   background: var(--bg-void);
-  padding: 12px;
-  border: 1px solid var(--border-subtle);
+  padding: 8px 6px;
+  border: 1px solid var(--p-stage-border);
   overflow: hidden;
   white-space: pre;
   text-align: center;
+  text-shadow: 0 0 8px rgba(136, 192, 208, 0.18);
+  transition: color 0.2s ease, border-color 0.2s ease, text-shadow 0.2s ease;
 }
 
+.portrait-box[data-portrait-style="matrix"] .portrait-pre,
 .portrait-pre.matrix {
-  color: var(--accent-green);
+  text-shadow: 0 0 8px rgba(57, 211, 83, 0.24);
+}
+
+.portrait-pre .p-w {
+  color: var(--p-bright);
+  text-shadow: 0 0 6px rgba(236, 239, 244, 0.28);
+}
+
+.portrait-pre .p-b {
+  color: var(--p-blue);
+}
+
+.portrait-pre .p-d {
+  color: var(--p-dim);
+  text-shadow: none;
+}
+
+.portrait-pre .p-y {
+  color: var(--p-gold);
+  text-shadow: 0 0 7px rgba(235, 203, 139, 0.24);
+}
+
+.portrait-pre .p-r {
+  color: var(--p-red);
+  text-shadow: 0 0 7px rgba(224, 108, 117, 0.34);
+}
+
+.portrait-pre .p-g {
+  color: var(--p-green);
+}
+
+.portrait-box[data-portrait-style="matrix"] .portrait-pre .p-w,
+.portrait-box[data-portrait-style="matrix"] .portrait-pre .p-y,
+.portrait-box[data-portrait-style="matrix"] .portrait-pre .p-r {
+  text-shadow: 0 0 7px rgba(125, 255, 155, 0.3);
 }
 
 .about-meta-grid {
