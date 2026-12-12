@@ -1,0 +1,60 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Syntax check
+        run: for f in src/*.js src/ui/*.js src/ascii/*.js; do node --check "$f"; done
+
+      - name: ASCII diagram alignment
+        run: |
+          node -e "import('./src/profile-data.js').then(({PROFILE_DATA})=>{for(const p of PROFILE_DATA.projects)for(const f of p.asciiFrames)for(const l of f){if([...l].length!==44)throw Error(p.id);for(const c of l){const k=c.codePointAt(0);if(!((k>=0x20&&k<=0x7e)||(k>=0x2500&&k<=0x259f)))throw Error(p.id+':'+c)}}console.log('asciiFrames ok')})"
+
+      - name: Asset wiring and self-hosted fonts
+        run: node scripts/verify-assets.mjs
+
+  deploy:
+    name: Deploy
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/configure-pages@v5
+
+      - name: Stage static site
+        run: |
+          mkdir -p _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '.playwright-cli' ./ _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

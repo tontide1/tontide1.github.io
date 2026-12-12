@@ -30,4 +30,7 @@ Run before committing:
 
 1. **Syntax**: `for f in src/*.js src/ui/*.js src/ascii/*.js; do node --check "$f" || exit 1; done`
 2. **Diagram alignment**: `node -e "import('./src/profile-data.js').then(({PROFILE_DATA})=>{for(const p of PROFILE_DATA.projects)for(const f of p.asciiFrames)for(const l of f){if([...l].length!==44)throw Error(p.id);for(const c of l){const k=c.codePointAt(0);if(!((k>=0x20&&k<=0x7e)||(k>=0x2500&&k<=0x259f)))throw Error(p.id+':'+c)}}})"`
-3. **Browser (for UI/CSS/WebGL edits)**: serve via `python3 -m http.server 8123 --bind 127.0.0.1` and verify in headless Chromium (`1440x900` and `390x844`, plus `320x720` after CSS/box-chrome changes) zero console errors, `window.livingAscii.getState().strandCount > 0`, `innerWidth === document.documentElement.clientWidth`, and `document.documentElement.scrollWidth <= innerWidth`. (Should use playwright cli + skill agents for playwright cli)
+3. **Asset wiring**: `node scripts/verify-assets.mjs` (fails on broken `./assets` references, a missing font binary, or any third-party font origin).
+4. **Browser (for UI/CSS/WebGL edits)**: serve via `python3 -m http.server 8123 --bind 127.0.0.1` and verify in headless Chromium (`1440x900` and `390x844`, plus `320x720` after CSS/box-chrome changes) zero console errors, `window.livingAscii.getState().strandCount > 0`, `innerWidth === document.documentElement.clientWidth`, and `document.documentElement.scrollWidth <= innerWidth`. (Should use playwright cli + skill agents for playwright cli)
+
+Steps 1-3 run in CI (`.github/workflows/deploy.yml` job `verify`) on every push to `main`; a green `verify` gates the Pages deploy job.
