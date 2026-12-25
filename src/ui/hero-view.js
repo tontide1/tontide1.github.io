@@ -1,7 +1,3 @@
-// Pure hero view: derives identity, availability, typed roles with their
-// articles, and avatar presentation once for both the render pass and the
-// typed-role animation.
-
 export const DEFAULT_ROLE = 'AI & Backend Engineer';
 
 function esc(str) {

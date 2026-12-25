@@ -1,12 +1,9 @@
-// Page interactions cloned from the reference portfolio: typed role,
-// smooth-scroll section fade-ins, nav drawer, hero parallax, copy email, contact form.
 import { buildHeroView } from './hero-view.js';
 
 export function initInteractions(data, hero = buildHeroView(data)) {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const roles = hero.roles;
 
-  // 1. Typed role loop (same feel as Typed.js: type 50ms, back 30ms, hold 1s)
   const typedEl = document.getElementById('typed-role');
   const articleEl = document.getElementById('typed-article');
   if (articleEl) articleEl.textContent = hero.primary.article;
@@ -50,7 +47,6 @@ export function initInteractions(data, hero = buildHeroView(data)) {
     }
   }
 
-  // 2. Smooth scrolling for in-page anchors (same behavior as the reference site)
   if (!prefersReduced) {
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener('click', (e) => {
@@ -64,7 +60,6 @@ export function initInteractions(data, hero = buildHeroView(data)) {
     });
   }
 
-  // 4. Mobile menu toggle
   const menuToggle = document.getElementById('nav-toggle');
   const navLinks = document.getElementById('nav-links');
   if (menuToggle && navLinks) {
@@ -87,7 +82,6 @@ export function initInteractions(data, hero = buildHeroView(data)) {
     });
   }
 
-  // 5. Section fade-in on scroll + hero parallax (skipped under reduced motion)
   if (!prefersReduced) {
     const sections = document.querySelectorAll('.section');
     if ('IntersectionObserver' in window) {
@@ -120,7 +114,6 @@ export function initInteractions(data, hero = buildHeroView(data)) {
     }
   }
 
-  // 6. Copy email
   const copyBtn = document.getElementById('copy-email-btn');
   const copyStatus = document.getElementById('copy-status');
   if (copyBtn) {
@@ -137,7 +130,6 @@ export function initInteractions(data, hero = buildHeroView(data)) {
     });
   }
 
-  // 7. Contact form (Formspree if configured, otherwise mailto draft)
   const form = document.getElementById('contact-form');
   const statusEl = document.getElementById('contact-form-status');
   if (form && statusEl) {

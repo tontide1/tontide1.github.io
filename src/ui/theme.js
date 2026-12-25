@@ -1,7 +1,3 @@
-// Theme controller: Catppuccin Latte (light) <-> Frost Storm (dark).
-// The head script applies the stored/system theme before first paint;
-// this module keeps the toggle label in sync and persists choices.
-
 const STORAGE_KEY = 'theme';
 const THEMES = ['latte', 'frost'];
 const LABELS = {
@@ -30,7 +26,7 @@ export function initTheme() {
       try {
         localStorage.setItem(STORAGE_KEY, theme);
       } catch {
-        // Ignore storage restrictions.
+
       }
     }
   }

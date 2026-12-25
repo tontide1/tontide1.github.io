@@ -1,4 +1,3 @@
-/* Base */
 * {
   margin: 0;
   padding: 0;
@@ -81,14 +80,12 @@ button {
   left: 0;
 }
 
-
 .container {
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-/* Navbar */
 .navbar {
   background: var(--nav-bg);
   backdrop-filter: blur(10px);
@@ -188,7 +185,6 @@ button {
   display: block;
 }
 
-/* Hero */
 .hero {
   background: linear-gradient(to bottom, var(--hero-start) 0%, var(--hero-end) 100%);
   color: var(--text);
@@ -449,7 +445,6 @@ button {
   text-decoration-color: currentColor;
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -481,7 +476,6 @@ button {
   box-shadow: 0 6px 16px var(--btn-shadow);
 }
 
-/* Sections */
 .section {
   padding: 84px 0;
   position: relative;
@@ -525,7 +519,6 @@ button {
   line-height: 1.75;
 }
 
-/* Ledger entries: education, experience, publications, awards */
 .entry {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
@@ -615,7 +608,6 @@ button {
   text-decoration-color: currentColor;
 }
 
-/* Featured Projects */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -678,7 +670,6 @@ button {
   margin-top: 16px;
 }
 
-/* Tags */
 .skill-tags {
   display: flex;
   flex-wrap: wrap;
@@ -696,7 +687,6 @@ button {
   padding: 3px 8px;
 }
 
-/* Skills: definition-style rows */
 .skills-grid {
   display: block;
 }
@@ -724,7 +714,6 @@ button {
   padding-top: 2px;
 }
 
-/* Contact */
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -846,7 +835,6 @@ button {
   margin-top: 2px;
 }
 
-/* Footer */
 footer {
   background: var(--footer-bg);
   color: var(--footer-text);
@@ -896,7 +884,6 @@ footer p {
   display: block;
 }
 
-/* Section fade-in on scroll */
 .fade-in {
   opacity: 0;
   transform: translateY(12px);
@@ -908,7 +895,6 @@ footer p {
   transform: translateY(0);
 }
 
-/* Responsive */
 @media (max-width: 1050px) {
   .menu-toggle {
     display: block;

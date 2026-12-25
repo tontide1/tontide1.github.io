@@ -1,7 +1,3 @@
-/* Fonts are self-hosted, SIL OFL 1.1 (see assets/fonts/geist-OFL.txt).
-   Geist and Geist Mono by Vercel (variable weight 100-900, full Vietnamese coverage).
-   Palette, type, and motion tokens live below. No third-party runtime origin. */
-
 @font-face {
   font-family: 'Geist';
   src: url('../assets/fonts/geist-variable.woff2') format('woff2');

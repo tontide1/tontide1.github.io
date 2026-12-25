@@ -1,5 +1,3 @@
-// Pre-deploy guard: every local asset referenced by the site must exist, and no
-// third-party font or CDN runtime origin may be wired in (zero-CDN, self-hosted).
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -32,7 +30,6 @@ for (const rel of SITE_FILES) {
     if (pattern.test(text)) errors.push(`${rel}: third-party origin ${pattern}`);
   }
 
-  // href/src="./..." in HTML, url(../assets/...) in CSS, './assets/...' in JS.
   const refs = [
     ...[...text.matchAll(/(?:href|src)="(\.\/[^"]+)"/g)].map((m) => m[1]),
     ...[...text.matchAll(/url\(['"]?(\.\.?\/[^'")]+)['"]?\)/g)].map((m) => m[1]),

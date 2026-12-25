@@ -1,6 +1,3 @@
-// DOM commit adapter: writes a prepared portfolio view into the static page.
-// Pure derivation lives in portfolio-view.js and hero-view.js.
-
 export function renderPortfolio(view, doc = document) {
   const setText = (id, text) => {
     const el = doc.getElementById(id);

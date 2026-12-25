@@ -1,15 +1,7 @@
-/**
- * PROFILE_DATA — Single-file configuration for tontide1.github.io
- *
- * Edit this file to update your personal CV details, links, and projects.
- * Fields marked [EDIT IN src/profile-data.js] are realistic placeholders
- * ready for your exact CV text.
- */
-
 export const PROFILE_DATA = {
-  // === IDENTITY & HERO ===
+
   handle: 'tontide1',
-  fullName: 'tontide1', // [EDIT IN src/profile-data.js] Replace with your full name
+  fullName: 'tontide1',
   location: 'Ho Chi Minh City, Vietnam',
   statusBadge: 'Open to engineering roles and collaborations',
   typedRoles: [
@@ -21,16 +13,14 @@ export const PROFILE_DATA = {
   heroSummary:
     'Building deterministic AI agent tooling, structure-aware Hybrid RAG pipelines, and terminal-native developer experiences.',
 
-  // === CONTACT & SOCIALS ===
-  email: 'contact@tontide1.dev', // [EDIT IN src/profile-data.js]
-  phone: '+84 000 000 000', // [EDIT IN src/profile-data.js]
+  email: 'contact@tontide1.dev',
+  phone: '+84 000 000 000',
   github: 'https://github.com/tontide1',
-  linkedin: 'https://linkedin.com', // [EDIT IN src/profile-data.js]
-  cvUrl: '', // [EDIT IN src/profile-data.js] e.g. ./assets/cv.pdf
-  avatarUrl: './assets/imgs/avatar.jpg', // Hero avatar photo
-  formspreeEndpoint: '', // [EDIT IN src/profile-data.js] Optional Formspree URL; falls back to mailto:
+  linkedin: 'https://linkedin.com',
+  cvUrl: '',
+  avatarUrl: './assets/imgs/avatar.jpg',
+  formspreeEndpoint: '',
 
-  // === 01 // ABOUT ===
   about: {
     bio: [
       'Pragmatic Backend & AI Engineer focused on reliable agentic workflows, context engineering, and production retrieval systems. I enjoy bridging low-level terminal ergonomics with modern LLM orchestration.',
@@ -38,7 +28,6 @@ export const PROFILE_DATA = {
     ],
   },
 
-  // === 02 // EDUCATION === [EDIT IN src/profile-data.js]
   education: [
     {
       school: 'Industrial University of Ho Chi Minh City (IUH)',
@@ -52,7 +41,6 @@ export const PROFILE_DATA = {
     },
   ],
 
-  // === 03 // EXPERIENCE === [EDIT IN src/profile-data.js]
   experience: [
     {
       role: 'AI & Backend Engineer [EDIT]',
@@ -75,7 +63,6 @@ export const PROFILE_DATA = {
     },
   ],
 
-  // === 04 // PUBLICATIONS === [EDIT IN src/profile-data.js]
   publications: [
     {
       title: 'Structure-Aware Hybrid Retrieval for Vietnamese Road-Traffic Legal QA [EDIT / SAMPLE]',
@@ -86,7 +73,6 @@ export const PROFILE_DATA = {
     },
   ],
 
-  // === 05 // FEATURED PROJECTS (Real tontide1 GitHub Repos) ===
   projects: [
     {
       id: 'better-prompt',
@@ -150,8 +136,6 @@ export const PROFILE_DATA = {
     },
   ],
 
-
-  // === 06 // AWARDS & ACTIVITIES === [EDIT IN src/profile-data.js]
   awards: [
     {
       title: 'Open Source Maintainer — better-prompt (27+ GitHub Stars) [EDIT]',
@@ -167,7 +151,6 @@ export const PROFILE_DATA = {
     },
   ],
 
-  // === 07 // SKILLS ===
   skills: [
     {
       category: 'AI, LLM & Retrieval',

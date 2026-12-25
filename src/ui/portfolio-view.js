@@ -1,5 +1,3 @@
-// Pure portfolio view: turns PROFILE_DATA into escaped markup fragments and
-// derived link values. No DOM access; render-sections.js commits this view.
 import { buildHeroView } from './hero-view.js';
 
 const ICONS = {
