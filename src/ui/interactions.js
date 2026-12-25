@@ -1,18 +1,18 @@
 // Page interactions cloned from the reference portfolio: typed role,
 // smooth-scroll section fade-ins, nav drawer, hero parallax, copy email, contact form.
+import { buildHeroView } from './hero-view.js';
 
-export function initInteractions(data) {
+export function initInteractions(data, hero = buildHeroView(data)) {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const roles = data.typedRoles?.length ? data.typedRoles : ['AI & Backend Engineer'];
+  const roles = hero.roles;
 
   // 1. Typed role loop (same feel as Typed.js: type 50ms, back 30ms, hold 1s)
   const typedEl = document.getElementById('typed-role');
   const articleEl = document.getElementById('typed-article');
-  const articleFor = (role) => (/^[aeiou]/i.test(String(role).trim()) ? 'an' : 'a');
-  if (articleEl) articleEl.textContent = articleFor(roles[0]);
+  if (articleEl) articleEl.textContent = hero.primary.article;
   if (typedEl) {
     if (prefersReduced) {
-      typedEl.textContent = roles[0];
+      typedEl.textContent = hero.primary.role;
     } else {
       let roleIdx = 0;
       let charIdx = 0;
@@ -20,7 +20,7 @@ export function initInteractions(data) {
       let timer = null;
 
       const step = () => {
-        const current = roles[roleIdx];
+        const current = roles[roleIdx].role;
         if (!deleting) {
           charIdx++;
           typedEl.textContent = current.slice(0, charIdx);
@@ -36,7 +36,7 @@ export function initInteractions(data) {
           if (charIdx <= 0) {
             deleting = false;
             roleIdx = (roleIdx + 1) % roles.length;
-            if (articleEl) articleEl.textContent = articleFor(roles[roleIdx]);
+            if (articleEl) articleEl.textContent = roles[roleIdx].article;
             timer = setTimeout(step, 300);
             return;
           }

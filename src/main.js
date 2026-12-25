@@ -1,9 +1,12 @@
 // Entry point: apply theme, render portfolio sections, wire interactions.
 import { PROFILE_DATA } from './profile-data.js';
-import { initTheme } from './ui/theme.js';
-import { renderAllSections } from './ui/render-sections.js';
+import { buildPortfolioView } from './ui/portfolio-view.js';
+import { renderPortfolio } from './ui/render-sections.js';
 import { initInteractions } from './ui/interactions.js';
+import { initTheme } from './ui/theme.js';
+
+const view = buildPortfolioView(PROFILE_DATA);
 
 initTheme();
-renderAllSections(PROFILE_DATA);
-initInteractions(PROFILE_DATA);
+renderPortfolio(view);
+initInteractions(PROFILE_DATA, view.hero);

@@ -603,35 +603,16 @@ button {
   color: var(--accent);
 }
 
-.entry-body a,
-.card a {
+.entry-body a {
   color: var(--text);
   text-decoration: underline;
   text-decoration-color: var(--border-strong);
   text-underline-offset: 3px;
 }
 
-.entry-body a:hover,
-.card a:hover {
+.entry-body a:hover {
   color: var(--accent);
   text-decoration-color: currentColor;
-}
-
-/* Cards (shared surface, used sparingly) */
-.card {
-  background: var(--surface);
-  padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  box-shadow: var(--shadow-card);
-  margin-bottom: 20px;
-}
-
-.card h3 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 10px;
 }
 
 /* Featured Projects */

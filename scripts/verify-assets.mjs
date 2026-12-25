@@ -10,6 +10,8 @@ const SITE_FILES = [
   'styles/layout.css',
   'src/main.js',
   'src/profile-data.js',
+  'src/ui/hero-view.js',
+  'src/ui/portfolio-view.js',
   'src/ui/render-sections.js',
   'src/ui/theme.js',
   'src/ui/interactions.js',

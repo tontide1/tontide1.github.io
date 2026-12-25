@@ -12,6 +12,7 @@ Personal portfolio built with zero-build Vanilla ES Modules and hand-written CSS
 ## Tech Stack
 
 - Vanilla ES Modules, no framework, no bundler
+- Pure view layer (`src/ui/hero-view.js`, `src/ui/portfolio-view.js`) with a thin DOM commit adapter (`src/ui/render-sections.js`)
 - Hand-written CSS (`styles/tokens.css` for tokens and fonts, `styles/layout.css` for layout and components)
 - Self-hosted variable fonts `Geist` (normal + italic) and `Geist Mono` in `assets/fonts/`, SIL OFL 1.1, full Vietnamese coverage; inline SVG icons
 - GitHub Pages hosting (`main` branch, `.nojekyll`)
@@ -22,6 +23,12 @@ Personal portfolio built with zero-build Vanilla ES Modules and hand-written CSS
 2. To show a photo in the hero avatar circle, place it in `assets/` and set `avatarUrl: './assets/your-photo.jpg'`; leaving it empty shows a serif monogram.
 3. To give a project card a cover image, add `imageUrl: './assets/project.png'` to that project object.
 4. Set `formspreeEndpoint` to receive contact-form messages; leaving it empty falls back to a prefilled `mailto:` draft.
+
+## Tests
+
+```bash
+node --test tests/*.test.mjs
+```
 
 ## Local Preview
 
