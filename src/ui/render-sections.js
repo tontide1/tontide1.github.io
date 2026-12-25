@@ -47,6 +47,8 @@ export function renderAllSections(data) {
   if (typedStatic) typedStatic.textContent = `I am ${articleFor(primaryRole)} ${primaryRole}`;
   if (typedArticle) typedArticle.textContent = articleFor(primaryRole);
   if (typedRole) typedRole.textContent = primaryRole;
+  const heroStatus = document.getElementById('hero-status');
+  if (heroStatus) heroStatus.textContent = data.statusBadge || '';
 
   const profile = document.getElementById('profile-img');
   if (profile) {
@@ -88,12 +90,17 @@ export function renderAllSections(data) {
     eduEl.innerHTML = data.education
       .map(
         (item) => `
-        <div class="card">
-          <h3>${esc(item.school)}</h3>
-          <p>${esc(item.period)} | ${esc(item.degree)}</p>
-          ${item.gpa ? `<p>${esc(item.gpa)}</p>` : ''}
-          ${item.highlights?.length ? `<ul>${item.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
-        </div>`
+        <article class="entry">
+          <div class="entry-rail">
+            <span>${esc(item.period)}</span>
+          </div>
+          <div class="entry-body">
+            <h3>${esc(item.school)}</h3>
+            <p class="entry-sub">${esc(item.degree)}</p>
+            ${item.gpa ? `<p class="entry-meta">${esc(item.gpa)}</p>` : ''}
+            ${item.highlights?.length ? `<ul>${item.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
+          </div>
+        </article>`
       )
       .join('');
   }
@@ -104,11 +111,17 @@ export function renderAllSections(data) {
     expEl.innerHTML = data.experience
       .map(
         (item) => `
-        <div class="card">
-          <h3>${esc(item.role)}</h3>
-          <p>${esc(item.period)} | ${esc(item.company)} | ${esc(item.location)}</p>
-          ${item.bullets?.length ? `<ul>${item.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
-        </div>`
+        <article class="entry">
+          <div class="entry-rail">
+            <span>${esc(item.period)}</span>
+            ${item.location ? `<span class="entry-rail-sub">${esc(item.location)}</span>` : ''}
+          </div>
+          <div class="entry-body">
+            <h3>${esc(item.role)}</h3>
+            <p class="entry-sub">${esc(item.company)}</p>
+            ${item.bullets?.length ? `<ul>${item.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+          </div>
+        </article>`
       )
       .join('');
   }
@@ -119,17 +132,21 @@ export function renderAllSections(data) {
     pubEl.innerHTML = data.publications
       .map(
         (item) => `
-        <div class="card">
-          <h3>${esc(item.title)}</h3>
-          <p><b>${esc(item.authors)}</b></p>
-          <p><i>${esc(item.venue)}</i></p>
-          <p>${esc(item.note)}</p>
-          ${
-            item.url
-              ? `<p><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Read more</a></p>`
-              : ''
-          }
-        </div>`
+        <article class="entry">
+          <div class="entry-rail">
+            <span>${esc(item.venue)}</span>
+          </div>
+          <div class="entry-body">
+            <h3>${esc(item.title)}</h3>
+            <p class="entry-sub">${esc(item.authors)}</p>
+            <p>${esc(item.note)}</p>
+            ${
+              item.url
+                ? `<p><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Read more</a></p>`
+                : ''
+            }
+          </div>
+        </article>`
       )
       .join('');
   }
@@ -159,11 +176,11 @@ export function renderAllSections(data) {
     ossEl.innerHTML = data.openSource
       .map(
         (r) => `
-        <div class="card repo-card">
-          <h3><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></h3>
+        <a class="repo-card" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
+          <h3>${esc(r.name)}</h3>
           <p class="project-meta">${esc(r.stack)}${r.stars ? ` | ${esc(r.stars)}` : ''}</p>
           <p>${esc(r.description)}</p>
-        </div>`
+        </a>`
       )
       .join('');
   }
@@ -174,11 +191,15 @@ export function renderAllSections(data) {
     awardsEl.innerHTML = data.awards
       .map(
         (a) => `
-        <div class="card certificates">
-          <h3>${esc(a.title)}</h3>
-          <p>${esc(a.meta)}</p>
-          <p>${esc(a.description)}</p>
-        </div>`
+        <article class="entry">
+          <div class="entry-rail">
+            <span>${esc(a.meta)}</span>
+          </div>
+          <div class="entry-body">
+            <h3>${esc(a.title)}</h3>
+            <p>${esc(a.description)}</p>
+          </div>
+        </article>`
       )
       .join('');
   }
@@ -189,7 +210,7 @@ export function renderAllSections(data) {
     skillsEl.innerHTML = data.skills
       .map(
         (s) => `
-        <div class="card skill-card">
+        <div class="skill-row">
           <h3>${esc(s.category)}</h3>
           ${tagList(s.items)}
         </div>`
