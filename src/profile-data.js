@@ -5,60 +5,61 @@ export const PROFILE_DATA = {
   location: 'Ho Chi Minh City, Vietnam',
   statusBadge: 'Open to engineering roles and collaborations',
   typedRoles: [
-    'AI & Backend Engineer',
-    'Agentic Systems Builder',
-    'Hybrid RAG & LLM Engineer',
-    'TUI & Developer Tooling Author',
+    'AI Engineer',
+    'Open Source Contributor',
+    'Tech Tinkerer',
   ],
   heroSummary:
-    'Building deterministic AI agent tooling, structure-aware Hybrid RAG pipelines, and terminal-native developer experiences.',
+    'I build AI and backend systems, contribute to open source, and love optimizing AI-assisted workflows.',
 
-  email: 'contact@tontide1.dev',
-  phone: '+84 000 000 000',
+  email: 'phantantaiforwork@gmail.com',
+  phone: '+84 908 072 190',
   github: 'https://github.com/tontide1',
-  linkedin: 'https://linkedin.com',
+  linkedin: 'https://www.linkedin.com/in/tontide1/',
   cvUrl: '',
   avatarUrl: './assets/imgs/avatar.jpg',
   formspreeEndpoint: '',
 
   about: {
     bio: [
-      'Pragmatic Backend & AI Engineer focused on reliable agentic workflows, context engineering, and production retrieval systems. I enjoy bridging low-level terminal ergonomics with modern LLM orchestration.',
-      'My open-source work spans OpenCode & Pi coding-agent extensions (better-prompt, pi-blackhole, pi-open-tui), multi-agent pane orchestration (herdr-orch), and structure-aware Vietnamese legal RAG systems.',
+      'I am an AI Engineer with a background in Data Science and a passion for backend engineering, open source, and building useful software.',
+      'I enjoy experimenting with AI agents, optimizing AI-assisted workflows, and tinkering with technology. I believe in simplicity, continuous learning, and building things that make everyday work better.',
     ],
   },
 
   education: [
     {
       school: 'Industrial University of Ho Chi Minh City (IUH)',
-      period: '2022 - 2026',
-      degree: 'B.Eng. / B.Sc. in Computer Science & Data Engineering [EDIT]',
-      gpa: 'GPA: 3.x / 4.0 [EDIT]',
+      period: '10/2022 - 03/2027',
+      degree: 'Bachelor of Information Technology — Major in Data Science',
       highlights: [
-        'Graduation thesis: Vietnam Traffic Law Assistant — structure-aware hybrid RAG with verified legal citations.',
-        'Focused on Information Retrieval, Natural Language Processing, and Distributed Backend Systems.',
+        'Expected graduation with Distinction.',
+        'Graduation thesis: Vietnam Traffic Law AI Platform — a RAG system for Vietnamese road-traffic law built on provision-tree chunking, where each chunk is a legal node with its subtree and inherited lead-ins under a token cap, exposed through a remote MCP server and human-in-the-loop AI agents.',
       ],
     },
   ],
 
   experience: [
     {
-      role: 'AI & Backend Engineer [EDIT]',
-      company: 'Independent / Open Source',
-      period: '2025 - Present',
-      location: 'Ho Chi Minh City, Vietnam',
+      role: 'Data Automation Engineer (Part-time)',
+      company: 'Byte Media',
+      period: '03/2026 - Present',
       bullets: [
-        'Designed and shipped developer-facing AI plugins and TUI tooling (better-prompt, pi-blackhole, pi-open-tui) used across terminal coding agents.',
-        'Built end-to-end Hybrid RAG architectures combining BM25, dense vector search (Qdrant), and cross-encoder reranking with strict citation grounding.',
+        'Identified manual entry and rechecking of livestream orders as the bottleneck, proposed an AI extraction step, and shipped it into daily use.',
+        'Built the pipeline (Facebook Graph API → Gemma 4 31B → regex checks → Google Sheets) so the ops team reviews extracted orders instead of typing them; 80% less processing time.',
       ],
     },
     {
-      role: 'Software / ML Engineering Intern [EDIT]',
-      company: 'Tech / Research Lab [EDIT]',
-      period: '2024 - 2025',
+      role: 'AI Engineer Intern',
+      company: 'TMA Solutions',
+      period: '08/2026 - 11/2026',
       location: 'Ho Chi Minh City, Vietnam',
       bullets: [
-        'Developed FastAPI backend services, automated evaluation pipelines, and observability dashboards for LLM applications.',
+        'Built a role-based FAQ assistant using MongoDB $text retrieval (top 30) and Gemini structured output, re-validating faqId with a top-hit fallback on errors or timeouts (35 s).',
+        'Evaluated the FAQ pipeline on a 300-question benchmark, achieving 296/300 correct (98.7%) with ~3 ms retrieval and ~1 s response time.',
+        'Benchmarked against hybrid RAG (embedding retrieval + BGE reranker); retained the lexical + LLM design as hybrid RAG added 40% end-to-end latency without clear accuracy gains.',
+        'Replaced nearest-distance instructor matching with a tunable weighted scoring model (proximity 0.30, fairness 0.25, rating 0.20, utilization 0.15, completion 0.10) over top 5 Redis GEOSEARCH candidates with distance fallback, helping advance a client pitch to contract discussions.',
+        'Set up a Claude Code + Herdr agent workflow to split and review tasks, accelerating delivery of 4 Tourbook ops admin modules (Vue 3, NestJS, MongoDB).',
       ],
     },
   ],
