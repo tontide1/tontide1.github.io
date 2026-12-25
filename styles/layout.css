@@ -8,6 +8,8 @@
 html {
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--nav-height);
+  scroll-snap-type: y proximity;
 }
 
 body {
@@ -79,9 +81,6 @@ button {
   left: 0;
 }
 
-section[id] {
-  scroll-margin-top: var(--nav-height);
-}
 
 .container {
   max-width: 1120px;
@@ -193,10 +192,19 @@ section[id] {
 .hero {
   background: linear-gradient(to bottom, var(--hero-start) 0%, var(--hero-end) 100%);
   color: var(--text);
-  padding: 148px 0 92px;
+  padding: 112px 0 72px;
   text-align: center;
   position: relative;
   overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  scroll-snap-align: start;
+}
+
+.hero > .container {
+  width: 100%;
 }
 
 .hero-bg {
@@ -478,6 +486,16 @@ section[id] {
   padding: 84px 0;
   position: relative;
   border-top: 1px solid var(--border);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  scroll-snap-align: start;
+}
+
+.section > .container {
+  width: 100%;
 }
 
 .section-title {
@@ -1100,6 +1118,10 @@ footer p {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-snap-type: none;
+  }
+
   .hero-bg,
   .typed-cursor {
     animation: none;
