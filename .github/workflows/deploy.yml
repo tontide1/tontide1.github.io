@@ -33,7 +33,7 @@ jobs:
 
       - name: Profile data sanity
         run: |
-          node -e "import('./src/profile-data.js').then(({PROFILE_DATA})=>{for(const k of ['handle','fullName','location','statusBadge','typedRoles','heroSummary','email','github','about','education','experience','publications','projects','openSource','awards','skills'])if(!PROFILE_DATA[k])throw Error('missing '+k);if(!PROFILE_DATA.projects.length)throw Error('no projects');if(!PROFILE_DATA.skills.length)throw Error('no skills');console.log('profile data ok')})"
+          node -e "import('./src/profile-data.js').then(({PROFILE_DATA})=>{for(const k of ['handle','fullName','location','statusBadge','typedRoles','heroSummary','email','github','about','education','experience','publications','projects','awards','skills'])if(!PROFILE_DATA[k])throw Error('missing '+k);if(!PROFILE_DATA.projects.length)throw Error('no projects');if(!PROFILE_DATA.skills.length)throw Error('no skills');console.log('profile data ok')})"
 
       - name: Asset wiring and self-hosted fonts
         run: node scripts/verify-assets.mjs

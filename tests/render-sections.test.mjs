@@ -19,7 +19,6 @@ const IDS = [
   'experience-list',
   'publications-list',
   'projects-grid',
-  'opensource-grid',
   'awards-list',
   'skills-grid',
   'contact-email-display',
@@ -71,7 +70,6 @@ test('commits the prepared view into the DOM contract', () => {
   assert.equal(doc.elements['about-bio'].innerHTML, view.about.bio);
   assert.equal(doc.elements['education-list'].innerHTML, view.markup.education);
   assert.equal(doc.elements['projects-grid'].innerHTML, view.markup.projects);
-  assert.equal(doc.elements['opensource-grid'].innerHTML, view.markup.openSource);
   assert.equal(doc.elements['skills-grid'].innerHTML, view.markup.skills);
   assert.equal(doc.elements['contact-email-display'].textContent, SAMPLE_PROFILE.email);
   assert.equal(doc.elements['contact-email-display'].href, `mailto:${SAMPLE_PROFILE.email}`);

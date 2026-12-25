@@ -150,53 +150,8 @@ export const PROFILE_DATA = {
     },
   ],
 
-  // === 06 // OPEN SOURCE HIGHLIGHTS ===
-  openSource: [
-    {
-      name: 'nord-night-theme',
-      stack: 'Zed Theme · JSON',
-      stars: '0★',
-      description: 'Nord Night theme for Zed — Tokyo Night Storm base with Nord Frost accents (used as this site palette).',
-      url: 'https://github.com/tontide1/nord-night-theme',
-    },
-    {
-      name: 'Traffic-law-chatbot',
-      stack: 'Python · Graph RAG',
-      stars: '1★',
-      description: 'Vietnamese legal chatbot powered by Graph RAG knowledge modeling.',
-      url: 'https://github.com/tontide1/Traffic-law-chatbot',
-    },
-    {
-      name: 'Practice-Rag-Production',
-      stack: 'Python',
-      stars: '0★',
-      description: 'Production-oriented RAG patterns, chunking strategies, and retrieval experiments.',
-      url: 'https://github.com/tontide1/Practice-Rag-Production',
-    },
-    {
-      name: 'TensorTonic-Solutions',
-      stack: 'Python',
-      stars: '0★',
-      description: 'Solutions to TensorTonic machine learning and tensor computation problems.',
-      url: 'https://github.com/tontide1/TensorTonic-Solutions',
-    },
-    {
-      name: 'Rice-leaf-diseases-classification',
-      stack: 'Jupyter · CV',
-      stars: '1★',
-      description: 'Deep learning image classification for rice leaf disease detection.',
-      url: 'https://github.com/tontide1/Rice-leaf-diseases-classification',
-    },
-    {
-      name: 'extensions',
-      stack: 'Zed Editor',
-      stars: '0★',
-      description: 'Custom extensions and workflow tooling for the Zed editor.',
-      url: 'https://github.com/tontide1/extensions',
-    },
-  ],
 
-  // === 07 // AWARDS & ACTIVITIES === [EDIT IN src/profile-data.js]
+  // === 06 // AWARDS & ACTIVITIES === [EDIT IN src/profile-data.js]
   awards: [
     {
       title: 'Open Source Maintainer — better-prompt (27+ GitHub Stars) [EDIT]',
@@ -212,7 +167,7 @@ export const PROFILE_DATA = {
     },
   ],
 
-  // === 08 // SKILLS ===
+  // === 07 // SKILLS ===
   skills: [
     {
       category: 'AI, LLM & Retrieval',

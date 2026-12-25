@@ -40,7 +40,6 @@ export function renderPortfolio(view, doc = document) {
   setHtml('experience-list', view.markup.experience);
   setHtml('publications-list', view.markup.publications);
   setHtml('projects-grid', view.markup.projects);
-  setHtml('opensource-grid', view.markup.openSource);
   setHtml('awards-list', view.markup.awards);
   setHtml('skills-grid', view.markup.skills);
 

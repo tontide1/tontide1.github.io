@@ -7,7 +7,7 @@ Personal portfolio built with zero-build Vanilla ES Modules and hand-written CSS
 - **Academic portfolio layout**: fixed translucent navbar, centered hero with circular avatar and typed role, centered section titles with a short underline, white rounded cards with soft shadows, two-column project grid, pill skill tags, centered contact form, and dark navy footer.
 - **Two themes**: light default (`#F8FAFC` paper, `#0F172A` ink) and Frost Storm dark, toggled from the navbar (`dark mode` / `light mode`) with the choice stored in `localStorage` and `prefers-color-scheme` used on first visit.
 - **Interactions**: typed role with a/an article, smooth anchor scrolling, section fade-in and hero parallax, mobile hamburger menu, copy-email button, and a contact form that uses Formspree when configured or falls back to a `mailto:` draft. All motion respects `prefers-reduced-motion`.
-- **Single-file CV configuration**: personal details, links, experience, education, publications, awards, skills, open-source repos, and projects live in [`src/profile-data.js`](./src/profile-data.js).
+- **Single-file CV configuration**: personal details, links, experience, education, publications, awards, skills, and projects live in [`src/profile-data.js`](./src/profile-data.js).
 
 ## Tech Stack
 
@@ -19,7 +19,7 @@ Personal portfolio built with zero-build Vanilla ES Modules and hand-written CSS
 
 ## Customizing Your CV
 
-1. Open `src/profile-data.js` and update `fullName`, `email`, `phone`, `linkedin`, `cvUrl`, `education`, `experience`, `publications`, `awards`, `openSource`, and `projects`.
+1. Open `src/profile-data.js` and update `fullName`, `email`, `phone`, `linkedin`, `cvUrl`, `education`, `experience`, `publications`, `awards`, and `projects`.
 2. To show a photo in the hero avatar circle, place it in `assets/` and set `avatarUrl: './assets/your-photo.jpg'`; leaving it empty shows a serif monogram.
 3. To give a project card a cover image, add `imageUrl: './assets/project.png'` to that project object.
 4. Set `formspreeEndpoint` to receive contact-form messages; leaving it empty falls back to a prefilled `mailto:` draft.

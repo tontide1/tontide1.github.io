@@ -696,54 +696,6 @@ button {
   padding: 3px 8px;
 }
 
-/* Open Source: nested under Featured Projects, ruled grid rows */
-.projects-more {
-  margin-top: 48px;
-}
-
-.subsection-title {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 18px;
-}
-
-.repo-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 44px;
-}
-
-.repo-card {
-  display: block;
-  padding: 22px 0;
-  border-top: 1px solid var(--border);
-  color: var(--text);
-  text-decoration: none;
-}
-
-.repo-card h3 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 4px;
-  transition: color 0.18s var(--ease);
-}
-
-.repo-card:hover h3 {
-  color: var(--accent);
-}
-
-.repo-card .project-meta {
-  margin-bottom: 8px;
-}
-
-.repo-card p:last-child {
-  font-size: 0.9rem;
-  color: var(--text-body);
-  line-height: 1.7;
-}
-
 /* Skills: definition-style rows */
 .skills-grid {
   display: block;
@@ -1076,17 +1028,8 @@ footer p {
     gap: 10px;
   }
 
-  .project-grid,
-  .repo-grid {
+  .project-grid {
     grid-template-columns: 1fr;
-  }
-
-  .projects-more {
-    margin-top: 36px;
-  }
-
-  .repo-grid {
-    gap: 0;
   }
 
   footer .container {
@@ -1135,7 +1078,6 @@ footer p {
   .profile-img,
   .btn,
   .project-card,
-  .repo-card h3,
   .social-links a,
   .contact-email a,
   .contact-links a,

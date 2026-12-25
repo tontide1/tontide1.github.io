@@ -116,19 +116,6 @@ function projectsView(projects) {
     .join('');
 }
 
-function openSourceView(openSource) {
-  return openSource
-    .map(
-      (r) => `
-        <a class="repo-card" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
-          <h3>${esc(r.name)}</h3>
-          <p class="project-meta">${esc(r.stack)}${r.stars ? ` | ${esc(r.stars)}` : ''}</p>
-          <p>${esc(r.description)}</p>
-        </a>`
-    )
-    .join('');
-}
-
 function awardsView(awards) {
   return awards
     .map((a) =>
@@ -167,7 +154,6 @@ export function buildPortfolioView(data, { year = new Date().getFullYear() } = {
       experience: experienceView(data.experience),
       publications: publicationsView(data.publications),
       projects: projectsView(data.projects),
-      openSource: openSourceView(data.openSource),
       awards: awardsView(data.awards),
       skills: skillsView(data.skills),
     },

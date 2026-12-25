@@ -24,10 +24,6 @@ _Avoid_: Card, row, record
 A linked project card in Featured Projects, with metadata and technology tags.
 _Avoid_: Project item, repo card
 
-**Repository**:
-An open-source repository listed under Open Source inside Featured Projects.
-_Avoid_: Repo item
-
 **Portfolio view**:
 The render-ready representation derived from the **Profile** for one page render.
 _Avoid_: ViewModel, state, store

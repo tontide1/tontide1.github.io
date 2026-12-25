@@ -65,15 +65,6 @@ export const SAMPLE_PROFILE = {
       tags: ['Multi-Agent'],
     },
   ],
-  openSource: [
-    {
-      name: 'nord-night-theme',
-      stack: 'Zed Theme · JSON',
-      stars: '0★',
-      description: 'Nord Night theme for Zed.',
-      url: 'https://github.com/tontide1/nord-night-theme',
-    },
-  ],
   awards: [
     {
       title: 'Open Source Maintainer',
