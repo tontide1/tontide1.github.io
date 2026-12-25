@@ -13,7 +13,7 @@ Personal portfolio built with zero-build Vanilla ES Modules and hand-written CSS
 
 - Vanilla ES Modules, no framework, no bundler
 - Hand-written CSS (`styles/tokens.css` for tokens and fonts, `styles/layout.css` for layout and components)
-- Self-hosted variable font `Lora` (normal + italic, latin + latin-ext + vietnamese) in `assets/fonts/`, SIL OFL 1.1; inline SVG icons
+- Self-hosted variable fonts `Geist` (normal + italic) and `Geist Mono` in `assets/fonts/`, SIL OFL 1.1, full Vietnamese coverage; inline SVG icons
 - GitHub Pages hosting (`main` branch, `.nojekyll`)
 
 ## Customizing Your CV
@@ -33,4 +33,4 @@ Then open `http://127.0.0.1:8123`.
 
 ## License
 
-Own code: MIT. The bundled Lora font is SIL OFL 1.1; its license text sits next to the binaries in `assets/fonts/lora-OFL.txt`. See [`LICENSE`](./LICENSE).
+Own code: MIT. The bundled Geist and Geist Mono fonts are SIL OFL 1.1; their license text sits next to the binaries in `assets/fonts/geist-OFL.txt`. See [`LICENSE`](./LICENSE).

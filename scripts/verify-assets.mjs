@@ -45,13 +45,10 @@ for (const rel of SITE_FILES) {
 
 for (const required of [
   '.nojekyll',
-  'assets/fonts/lora-OFL.txt',
-  'assets/fonts/lora-normal-latin.woff2',
-  'assets/fonts/lora-normal-latin-ext.woff2',
-  'assets/fonts/lora-normal-vietnamese.woff2',
-  'assets/fonts/lora-italic-latin.woff2',
-  'assets/fonts/lora-italic-latin-ext.woff2',
-  'assets/fonts/lora-italic-vietnamese.woff2',
+  'assets/fonts/geist-OFL.txt',
+  'assets/fonts/geist-variable.woff2',
+  'assets/fonts/geist-italic-variable.woff2',
+  'assets/fonts/geist-mono-variable.woff2',
 ]) {
   if (!fs.existsSync(path.join(ROOT, required))) errors.push(`missing required file: ${required}`);
 }
