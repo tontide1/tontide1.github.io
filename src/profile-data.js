@@ -26,8 +26,8 @@ export const PROFILE_DATA = {
   phone: '+84 000 000 000', // [EDIT IN src/profile-data.js]
   github: 'https://github.com/tontide1',
   linkedin: 'https://linkedin.com', // [EDIT IN src/profile-data.js]
-  cvUrl: '', // [EDIT IN src/profile-data.js] e.g. './assets/cv.pdf'
-  avatarUrl: '', // [EDIT IN src/profile-data.js] optional photo path for the hero avatar
+  cvUrl: '', // [EDIT IN src/profile-data.js] e.g. ./assets/cv.pdf
+  avatarUrl: './assets/imgs/avatar.jpg', // Hero avatar photo
   formspreeEndpoint: '', // [EDIT IN src/profile-data.js] Optional Formspree URL; falls back to mailto:
 
   // === 01 // ABOUT ===
