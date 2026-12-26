@@ -1,4 +1,4 @@
-import { buildHeroView } from './hero-view.js';
+import { buildHeroView } from './hero-view.js?v=20261227';
 
 const ICONS = {
   github:

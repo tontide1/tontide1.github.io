@@ -37,7 +37,7 @@ for (const rel of SITE_FILES) {
   ];
   for (const ref of new Set(refs)) {
     const baseDir = rel.startsWith('src/') ? ROOT : path.dirname(file);
-    const target = path.resolve(baseDir, ref);
+    const target = path.resolve(baseDir, ref.split(/[?#]/, 1)[0]);
     if (!fs.existsSync(target)) errors.push(`${rel}: broken reference ${ref}`);
   }
 }

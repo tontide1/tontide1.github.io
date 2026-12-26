@@ -1,4 +1,4 @@
-import { buildHeroView } from './hero-view.js';
+import { buildHeroView } from './hero-view.js?v=20261227';
 
 export function initInteractions(data, hero = buildHeroView(data)) {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
