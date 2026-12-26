@@ -159,6 +159,26 @@ export const PROFILE_DATA = {
       tags: ['FastAPI', 'Qdrant', 'PostgreSQL', 'Hybrid RAG']
     },
     {
+      id: 'skin-cancer-detection',
+      title: 'Skin-Cancer-Detection',
+      meta: 'Python · PyTorch · Hybrid U-Net',
+      year: '2026',
+      description:
+        'Hybrid U-Net (ResNet-34 encoder + scSE attention) for skin lesion boundary segmentation on ISIC 2018 / HAM10000 dermoscopy images, reaching 0.9466 mean Dice and 0.9051 mean IoU after DullRazor artifact removal.',
+      repoUrl: 'https://github.com/tontide1/Skin-Cancer-Detection',
+      tags: ['PyTorch', 'U-Net', 'Medical Imaging', 'Segmentation']
+    },
+    {
+      id: 'rice-leaf-diseases-classification',
+      title: 'Rice-leaf-diseases-classification',
+      meta: '1★ · Python · MobileNetV3 · ECA Attention',
+      year: '2026',
+      description:
+        'Rice leaf disease classification stack comparing ResNet18, EfficientNetV2, MobileNetV3, and lightweight CNNs; MobileNetV3-Small with ECA attention reaches 98.56% validation accuracy at ~1,011 FPS.',
+      repoUrl: 'https://github.com/tontide1/Rice-leaf-diseases-classification',
+      tags: ['PyTorch', 'MobileNetV3', 'Computer Vision', 'Edge Deployment']
+    },
+    {
       id: 'villm-eval-fix',
       title: 'ViLLM-Eval-Fix & LLM Benchmarks',
       meta: 'Python 3.11 · PyTorch · VLSP 2023',
