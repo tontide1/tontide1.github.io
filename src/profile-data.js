@@ -96,7 +96,7 @@ export const PROFILE_DATA = {
     },
     {
       title: 'Improvement of Convex Optimization Using Ternary Search and Dynamic Programming',
-      authors: 'Phan Tan Tai et al.',
+      authors: 'Trần Lộc, Lâm Quang Phú, Trương Công Đạt, Nguyễn Gia Lâm, Trần Trọng Trí, Mai Thị Diệu My, Phan Tấn Tài, Lê Phúc Lữ, Nguyễn Hữu Tình',
       venue: 'Young Scientists Conference, IUH · 2023',
       note: 'Convex-function optimization using ternary search, convex-hull dynamic programming, and the Alien trick.',
       links: [
