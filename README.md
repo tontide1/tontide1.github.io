@@ -22,7 +22,8 @@ Personal portfolio built with zero-build Vanilla ES Modules and hand-written CSS
 1. Open `src/profile-data.js` and update `fullName`, `email`, `phone`, `linkedin`, `cvUrl`, `education`, `experience`, `publications`, `awards`, and `projects`.
 2. To show a photo in the hero avatar circle, place it in `assets/` and set `avatarUrl: './assets/your-photo.jpg'`; leaving it empty shows a serif monogram.
 3. To give a project card a cover image, add `imageUrl: './assets/project.png'` to that project object.
-4. Set `formspreeEndpoint` to receive contact-form messages; leaving it empty falls back to a prefilled `mailto:` draft.
+4. To attach papers, certificates, posters, or slides to a publication, add `links: [{ label: 'Paper (PDF)', url: './assets/publications/paper.pdf' }]`; each label renders as a link in the Publications section.
+5. Set `formspreeEndpoint` to receive contact-form messages; leaving it empty falls back to a prefilled `mailto:` draft.
 
 ## Tests
 

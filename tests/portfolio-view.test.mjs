@@ -28,6 +28,10 @@ test('builds the view from the hero derivation and shared markup', () => {
   assert.equal(count(view.markup.publications, 'class="entry"'), 1);
   assert.match(view.markup.publications, /Read more/);
   assert.match(view.markup.publications, /href="https:\/\/example\.com\/paper"/);
+  assert.equal(count(view.markup.publications, 'class="entry-links"'), 1);
+  assert.match(view.markup.publications, /href="\.\/assets\/publications\/SSRC%202026\/paper\.pdf"/);
+  assert.match(view.markup.publications, />Paper</);
+  assert.match(view.markup.publications, /Certificate &amp; appendix/);
 
   assert.equal(count(view.markup.projects, 'class="project-card"'), 2);
   assert.equal(count(view.markup.projects, 'class="tag"'), 3);
@@ -57,7 +61,7 @@ test('omits optional pieces and exposes a null cvUrl', () => {
     cvUrl: '',
   };
   data.education = [{ ...SAMPLE_PROFILE.education[0], gpa: '', highlights: [] }];
-  data.publications = [{ ...SAMPLE_PROFILE.publications[0], url: '' }];
+  data.publications = [{ ...SAMPLE_PROFILE.publications[0], url: '', links: [] }];
   data.projects = [{ ...SAMPLE_PROFILE.projects[0], imageUrl: '', tags: [] }];
 
   const view = buildPortfolioView(data, { year: 2026 });
@@ -65,7 +69,7 @@ test('omits optional pieces and exposes a null cvUrl', () => {
   assert.equal(view.contact.cvUrl, null);
   assert.doesNotMatch(view.about.contact, /phone|ICONS\.phone/);
   assert.doesNotMatch(view.markup.education, /entry-meta/);
-  assert.doesNotMatch(view.markup.publications, /Read more/);
+  assert.doesNotMatch(view.markup.publications, /Read more|entry-links/);
   assert.doesNotMatch(view.markup.projects, /skill-tags/);
   assert.match(view.markup.projects, /class="project-card"/);
 });

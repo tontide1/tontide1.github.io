@@ -78,6 +78,18 @@ function experienceView(experience) {
     .join('');
 }
 
+function publicationLinks(item) {
+  const links = [];
+  if (item.url) links.push({ label: 'Read more', url: item.url });
+  for (const link of item.links ?? []) {
+    if (link?.url) links.push({ label: link.label || 'Document', url: link.url });
+  }
+  if (!links.length) return '';
+  return `<p class="entry-links">${links
+    .map((link) => `<a href="${esc(encodeURI(link.url))}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a>`)
+    .join('')}</p>`;
+}
+
 function publicationsView(publications) {
   return publications
     .map((item) =>
@@ -87,11 +99,7 @@ function publicationsView(publications) {
             <h3>${esc(item.title)}</h3>
             <p class="entry-sub">${esc(item.authors)}</p>
             <p>${esc(item.note)}</p>
-            ${
-              item.url
-                ? `<p><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Read more</a></p>`
-                : ''
-            }`
+            ${publicationLinks(item)}`
       )
     )
     .join('');

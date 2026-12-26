@@ -43,6 +43,10 @@ export const SAMPLE_PROFILE = {
       venue: 'Undergraduate Thesis / Technical Report · 2026',
       note: 'Evaluates Article/Clause/Point chunking.',
       url: 'https://example.com/paper',
+      links: [
+        { label: 'Paper', url: './assets/publications/SSRC 2026/paper.pdf' },
+        { label: 'Certificate & appendix', url: 'https://example.com/cert' },
+      ],
     },
   ],
   projects: [

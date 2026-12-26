@@ -74,6 +74,37 @@ export const PROFILE_DATA = {
       note: 'Evaluates Article/Clause/Point hierarchical chunking with BM25 + dense embeddings + Jev reranking.',
       url: 'https://github.com/tontide1/vn-traffic-law-bot',
     },
+    {
+      title: 'Application of Hybrid U-Net Model in Skin Lesion Boundary Segmentation',
+      authors: 'Phan Tan Tai, Nguyen Thanh Quyen, Nguyen Truong Vuong, Le Trong Ngoc',
+      venue: 'Student Research Conference, IUH · 2026',
+      note: 'Prospective Award (Giải Triển vọng). A Hybrid U-Net with a pretrained ResNet-34 encoder and scSE attention reaches 0.9466 mean Dice and 0.9051 mean IoU on HAM10000-based dermoscopy segmentation.',
+      links: [
+        { label: 'Paper (PDF)', url: './assets/publications/SSRC 2026/paper-SSRC.pdf' },
+        { label: 'Certificate (PDF)', url: './assets/publications/SSRC 2026/giấy chứng nhận.pdf' },
+      ],
+    },
+    {
+      title: 'UIT Data Science Challenge 2026 — Finalist',
+      authors: 'Phan Tan Tai · Team IUH-Newbie',
+      venue: 'UIT Data Science Challenge · 2026',
+      note: 'Reached the final round of the UIT Data Science Challenge 2026 with team IUH-Newbie.',
+      links: [
+        { label: 'Certificate', url: './assets/publications/UIT DSC 2026/giấy chứng nhận.png' },
+        { label: 'Finalist badge', url: './assets/publications/UIT DSC 2026/hình ảnh thẻ tham dự vòng chung kết.png' },
+      ],
+    },
+    {
+      title: 'Improvement of Convex Optimization Using Ternary Search and Dynamic Programming',
+      authors: 'Phan Tan Tai et al.',
+      venue: 'Young Scientists Conference, IUH · 2023',
+      note: 'Convex-function optimization using ternary search, convex-hull dynamic programming, and the Alien trick.',
+      links: [
+        { label: 'Poster', url: './assets/publications/YSC 2023/poster-ysc-2023.png' },
+        { label: 'Paper (DOC)', url: './assets/publications/YSC 2023/YSC2023_paper__51.doc' },
+        { label: 'Abstract (DOC)', url: './assets/publications/YSC 2023/YSC2023_Abstract__51.doc' },
+      ],
+    },
   ],
 
   projects: [

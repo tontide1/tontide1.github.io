@@ -608,6 +608,15 @@ button {
   text-decoration-color: currentColor;
 }
 
+.entry-body .entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 0.65em;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
