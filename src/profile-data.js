@@ -33,8 +33,9 @@ export const PROFILE_DATA = {
       period: '10/2022 - 03/2027',
       degree: 'Bachelor of Information Technology — Major in Data Science',
       highlights: [
-        'Expected graduation with Distinction.',
-        'Graduation thesis: Vietnam Traffic Law AI Platform — a RAG system for Vietnamese road-traffic law built on provision-tree chunking, where each chunk is a legal node with its subtree and inherited lead-ins under a token cap, exposed through a remote MCP server and human-in-the-loop AI agents.',
+        'Expected graduation with Very Good standing.',
+        'Graduation thesis: Vietnam Traffic Law AI Platform — a structure-aware RAG system for Vietnamese road-traffic law using provision-tree chunking, where each chunk is a legal node with its subtree and inherited lead-ins under a token cap, exposed via a remote MCP server.',
+        'Its admin AI copilot investigates user feedback and scheduled legal reviews, gathers verifiable evidence from the internal corpus and official sources, and drafts verdicts that require human approval before being recorded.',
       ],
     },
   ],
@@ -44,6 +45,7 @@ export const PROFILE_DATA = {
       role: 'Data Automation Engineer (Part-time)',
       company: 'Byte Media',
       period: '03/2026 - Present',
+      location: 'Ho Chi Minh City, Vietnam',
       bullets: [
         'Identified manual entry and rechecking of livestream orders as the bottleneck, proposed an AI extraction step, and shipped it into daily use.',
         'Built the pipeline (Facebook Graph API → Gemma 4 31B → regex checks → Google Sheets) so the ops team reviews extracted orders instead of typing them; 80% less processing time.',
