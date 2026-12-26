@@ -122,19 +122,6 @@ function projectsView(projects) {
     .join('');
 }
 
-function awardsView(awards) {
-  return awards
-    .map((a) =>
-      ledgerEntry(
-        `<span>${esc(a.meta)}</span>`,
-        `
-            <h3>${esc(a.title)}</h3>
-            <p>${esc(a.description)}</p>`
-      )
-    )
-    .join('');
-}
-
 function skillsView(skills) {
   return skills
     .map(
@@ -160,7 +147,6 @@ export function buildPortfolioView(data, { year = new Date().getFullYear() } = {
       experience: experienceView(data.experience),
       publications: publicationsView(data.publications),
       projects: projectsView(data.projects),
-      awards: awardsView(data.awards),
       skills: skillsView(data.skills),
     },
     contact: {

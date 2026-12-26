@@ -5,7 +5,7 @@ Single-context glossary for the tontide1.github.io personal portfolio.
 ## Language
 
 **Profile**:
-The complete CV content for tontide1: identity, contact links, and the collections of education, experience, publications, projects, repositories, awards, and skills.
+The complete CV content for tontide1: identity, contact links, and the collections of education, experience, publications, projects, repositories, and skills.
 _Avoid_: CV data, content blob
 
 **Hero**:
@@ -17,7 +17,7 @@ One of the roles in the Hero's rotating role line, paired with its English artic
 _Avoid_: Role label, typing string
 
 **Ledger entry**:
-A single item in Education, Experience, Publications, or Awards, presented as a period rail beside its body.
+A single item in Education, Experience, or Publications, presented as a period rail beside its body.
 _Avoid_: Card, row, record
 
 **Featured project**:

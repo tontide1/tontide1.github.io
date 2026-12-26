@@ -69,13 +69,6 @@ export const SAMPLE_PROFILE = {
       tags: ['Multi-Agent'],
     },
   ],
-  awards: [
-    {
-      title: 'Open Source Maintainer',
-      meta: '2026 | Developer Tooling',
-      description: 'Maintained better-prompt.',
-    },
-  ],
   skills: [
     {
       category: 'AI, LLM & Retrieval',

@@ -37,7 +37,6 @@ test('builds the view from the hero derivation and shared markup', () => {
   assert.equal(count(view.markup.projects, 'class="tag"'), 3);
   assert.equal(count(view.markup.projects, 'class="project-body"'), 2);
 
-  assert.equal(count(view.markup.awards, 'class="entry"'), 1);
   assert.equal(count(view.markup.skills, 'class="skill-row"'), 1);
   assert.match(view.markup.skills, /Hybrid RAG/);
 });

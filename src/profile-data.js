@@ -190,21 +190,6 @@ export const PROFILE_DATA = {
     },
   ],
 
-  awards: [
-    {
-      title: 'Open Source Maintainer — better-prompt (27+ GitHub Stars) [EDIT]',
-      meta: '2026 | Developer Tooling & AI Agents',
-      description:
-        'Built and maintained repo-grounded prompt enhancement tooling for terminal coding agents.',
-    },
-    {
-      title: 'Academic & AI Club Activities [EDIT]',
-      meta: '2023 - 2025 | Ho Chi Minh City',
-      description:
-        'Replace with your competition awards, scholarships, or community mentoring highlights.',
-    },
-  ],
-
   skills: [
     {
       category: 'AI, LLM & Retrieval',

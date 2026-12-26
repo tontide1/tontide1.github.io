@@ -19,7 +19,6 @@ const IDS = [
   'experience-list',
   'publications-list',
   'projects-grid',
-  'awards-list',
   'skills-grid',
   'contact-email-display',
   'contact-github-link',
