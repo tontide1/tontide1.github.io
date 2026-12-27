@@ -17,7 +17,7 @@ One of the roles in the Hero's rotating role line, paired with its English artic
 _Avoid_: Role label, typing string
 
 **Ledger entry**:
-A single item in Education, Experience, or Publications, presented as a period rail beside its body.
+A single item in Education, Experience, or Research, presented as a period rail beside its body.
 _Avoid_: Card, row, record
 
 **Featured project**:
