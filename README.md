@@ -5,7 +5,7 @@ Personal portfolio built with zero-build Vanilla ES Modules and hand-written CSS
 ## Features
 
 - **Academic portfolio layout**: fixed translucent navbar, centered hero with circular avatar and typed role, centered section titles with a short underline, white rounded cards with soft shadows, two-column project grid, pill skill tags, centered contact form, and dark navy footer.
-- **Two themes**: light default (`#F8FAFC` paper, `#0F172A` ink) and Frost Storm dark, toggled from the navbar (`dark mode` / `light mode`) with the choice stored in `localStorage` and `prefers-color-scheme` used on first visit.
+- **Two themes**: light default (`#F8FAFC` paper, `#0F172A` ink) and Frost Storm dark, toggled from the navbar (moon / sun icon button) with the choice stored in `localStorage` and `prefers-color-scheme` used on first visit.
 - **Interactions**: typed role with a/an article, smooth anchor scrolling, section fade-in and hero parallax, mobile hamburger menu, copy-email button, and a contact form that uses Formspree when configured or falls back to a `mailto:` draft. All motion respects `prefers-reduced-motion`.
 - **Single-file CV configuration**: personal details, links, experience, education, publications, skills, and projects live in [`src/profile-data.js`](./src/profile-data.js).
 

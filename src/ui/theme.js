@@ -1,8 +1,8 @@
 const STORAGE_KEY = 'theme';
 const THEMES = ['latte', 'frost'];
 const LABELS = {
-  latte: { text: 'dark mode', label: 'Switch to dark theme' },
-  frost: { text: 'light mode', label: 'Switch to light theme' },
+  latte: 'Switch to dark theme',
+  frost: 'Switch to light theme',
 };
 
 function readTheme() {
@@ -19,8 +19,8 @@ export function initTheme() {
     current = theme;
     document.documentElement.dataset.theme = theme;
     if (button) {
-      button.textContent = LABELS[theme].text;
-      button.setAttribute('aria-label', LABELS[theme].label);
+      button.setAttribute('aria-label', LABELS[theme]);
+      button.title = LABELS[theme];
     }
     if (persist) {
       try {

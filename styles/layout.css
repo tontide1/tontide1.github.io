@@ -150,15 +150,36 @@ button {
 }
 
 .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
   background: transparent;
   border: 1px solid var(--border);
   border-radius: 4px;
-  padding: 4px 9px;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
   color: var(--muted);
-  white-space: nowrap;
   transition: color 0.18s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+
+.theme-toggle svg {
+  display: none;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.theme-toggle .theme-icon-moon {
+  display: block;
+}
+
+html[data-theme='frost'] .theme-toggle .theme-icon-moon {
+  display: none;
+}
+
+html[data-theme='frost'] .theme-toggle .theme-icon-sun {
+  display: block;
 }
 
 .theme-toggle:hover {
@@ -942,13 +963,6 @@ footer p {
 
   .theme-item {
     margin-top: 10px;
-  }
-
-  .theme-toggle {
-    width: 100%;
-    text-align: left;
-    border-radius: 4px;
-    padding: 8px 12px;
   }
 }
 
