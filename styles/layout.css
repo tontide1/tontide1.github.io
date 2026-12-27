@@ -350,8 +350,6 @@ button {
   font-size: var(--fs-body);
   color: var(--text-body);
   line-height: 1.65;
-  text-align: justify;
-  hyphens: auto;
   text-wrap: pretty;
 }
 
@@ -516,10 +514,8 @@ button {
 }
 
 .section-text {
-  max-width: 62ch;
+  max-width: 68ch;
   font-size: var(--fs-body);
-  text-align: justify;
-  hyphens: auto;
   text-wrap: pretty;
   color: var(--text-body);
   line-height: 1.65;
@@ -555,10 +551,6 @@ button {
   color: var(--muted-soft);
 }
 
-.entry-body {
-  max-width: 60ch;
-}
-
 .entry-body h3 {
   font-size: 1.25rem;
   font-weight: 600;
@@ -573,8 +565,6 @@ button {
   font-size: var(--fs-body);
   color: var(--text-body);
   line-height: 1.6;
-  text-align: justify;
-  hyphens: auto;
   text-wrap: pretty;
 }
 
@@ -685,8 +675,6 @@ button {
   font-size: var(--fs-body-sm);
   color: var(--text-body);
   line-height: 1.55;
-  text-align: justify;
-  hyphens: auto;
   text-wrap: pretty;
   margin-top: 10px;
 }
@@ -1046,18 +1034,6 @@ footer p {
   footer .container {
     justify-content: center;
     text-align: center;
-  }
-}
-
-@media (max-width: 600px) {
-  /* Justified text needs ~60 characters per line; below that the word gaps
-     tear the paragraph apart, so prose falls back to ragged right. */
-  .hero-about .about-content,
-  .section-text,
-  .entry-body p,
-  .entry-body ul,
-  .project-card p:not(.project-meta) {
-    text-align: left;
   }
 }
 
