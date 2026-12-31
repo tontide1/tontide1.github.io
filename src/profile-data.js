@@ -71,6 +71,9 @@ export const PROFILE_DATA = {
       venue: 'Undergraduate Thesis',
       note: 'A structure-aware RAG system for Vietnamese road-traffic law using provision-tree chunking, where each chunk is a legal node with its subtree and inherited lead-ins under a token cap, exposed via a remote MCP server. Its admin AI copilot investigates user feedback and scheduled legal reviews, gathers verifiable evidence from the internal corpus and official sources, and drafts verdicts that require human approval before being recorded.',
       url: 'https://github.com/tontide1/VN-traffic-law-assistant',
+      links: [
+        { label: 'Top 1 Poster', url: './assets/publications/Thesis/top1-thesis-IUH-DS-K18.jpg' },
+      ],
     },
     {
       title: 'Application of Hybrid U-Net Model in Skin Lesion Boundary Segmentation',
@@ -79,7 +82,8 @@ export const PROFILE_DATA = {
       note: 'Prospective Award. A Hybrid U-Net with a pretrained ResNet-34 encoder and scSE attention reaches 0.9466 mean Dice and 0.9051 mean IoU on HAM10000-based dermoscopy segmentation.',
       links: [
         { label: 'Paper (PDF)', url: './assets/publications/SSRC 2026/paper-SSRC.pdf' },
-        { label: 'Certificate (PDF)', url: './assets/publications/SSRC 2026/giấy chứng nhận.pdf' },
+        { label: 'Certificate', url: './assets/publications/SSRC 2026/Cer-SSRC-2026-Vol1.png' },
+        { label: 'Prospective Award', url: './assets/publications/SSRC 2026/Top1-SSRC-2026-Vol1.jpg' },
       ],
     },
     {
