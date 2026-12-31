@@ -73,6 +73,7 @@ export const PROFILE_DATA = {
       url: 'https://github.com/tontide1/VN-traffic-law-assistant',
       links: [
         { label: 'Top 1 Poster', url: './assets/publications/Thesis/top1-thesis-IUH-DS-K18.jpg' },
+        { label: 'Demo Video', url: 'https://www.youtube.com/watch?v=FrAa14QQRGY' },
       ],
     },
     {
